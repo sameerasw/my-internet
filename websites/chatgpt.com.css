@@ -1707,3 +1707,38 @@ button.flex.h-6.w-6.items-center.justify-center.rounded-full.border.border-token
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+/* cgpt-dots-avatar-surface $ Clears the character preview wrapper and matches the embedded frame color scheme */
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] [class~="group/orbit-profile"] .reply-chain-room-avatar,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] [class~="group/orbit-profile"] .reply-chain-dot,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .reply-chain-room-avatar iframe[title="Character preview"],
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .reply-chain-dot .pointer-events-none.absolute:has(iframe[title="Character preview"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .reply-chain-room-avatar iframe[title="Character preview"] {
+  color-scheme: inherit !important;
+}
+
+/* cgpt-dots-bottom-surface $ Clears residual viewport and footer fills without changing the composer layout */
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer),
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) .messages-scroll > [aria-hidden="true"].pointer-events-none.shrink-0,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .conversation-footer:has([data-dot-composer]) .reply-chain-container > div,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute:has(> [aria-hidden="true"].from-surface) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer)::before,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer)::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dots-scrollbar-track $ Keeps the scrollbar thumb visible over a transparent track */
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] main[data-app-shell-main-surface]:has([data-dot-composer]),
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer) {
+  scrollbar-color: light-dark(rgba(15, 23, 42, 0.35), rgba(255, 255, 255, 0.28)) transparent !important;
+}
