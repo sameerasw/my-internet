@@ -1,8 +1,6 @@
-/* cgpt-transparency $ Clears ChatGPT surface tokens and structural backgrounds so the wallpaper bleeds through the app shell */
-/* @Sets up shared glass tokens while avoiding broad text color overrides */
+/* cgpt-transparency $ Clears ChatGPT surfaces so the wallpaper can bleed through */
 :root {
   color-scheme: light dark !important;
-
   --main-surface-background: transparent !important;
   --main-surface-primary: transparent !important;
   --main-surface-secondary: transparent !important;
@@ -10,24 +8,23 @@
   --sidebar-surface-secondary: transparent !important;
   --sidebar-surface-tertiary: transparent !important;
   --message-surface: transparent !important;
-
   --cgpt-glass-text-primary: light-dark(#0f172a, #f8fafc) !important;
   --cgpt-glass-text-secondary: light-dark(#334155, #cbd5e1) !important;
   --cgpt-glass-text-muted: light-dark(#64748b, #94a3b8) !important;
-
   --cgpt-glass-weak: light-dark(rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.14)) !important;
-  --cgpt-glass: light-dark(rgba(255, 255, 255, 0.38), rgba(0, 0, 0, 0.28)) !important;
-  --cgpt-glass-strong: light-dark(rgba(255, 255, 255, 0.91), rgba(16, 16, 16, 0.86)) !important;
+  --cgpt-glass-panel: light-dark(rgba(255, 255, 255, 0.45), rgba(15, 15, 18, 0.38)) !important;
+  --cgpt-glass-panel-strong: light-dark(rgba(255, 255, 255, 0.82), rgba(10, 10, 12, 0.82)) !important;
   --cgpt-glass-menu: light-dark(rgba(255, 255, 255, 0.95), rgba(17, 17, 17, 0.93)) !important;
-
-  --cgpt-edge-glass: light-dark(rgba(255, 255, 255, 0.72), rgba(10, 10, 12, 0.66)) !important;
-  --cgpt-edge-glass-soft: light-dark(rgba(255, 255, 255, 0.58), rgba(10, 10, 12, 0.56)) !important;
-
-  --cgpt-border: light-dark(rgba(15, 23, 42, 0.1), rgba(255, 255, 255, 0.11)) !important;
-  --cgpt-border-strong: light-dark(rgba(15, 23, 42, 0.17), rgba(255, 255, 255, 0.18)) !important;
+  --cgpt-sidebar-glass: light-dark(rgba(235, 239, 246, 0.92), rgba(16, 16, 24, 0.92)) !important;
+  --cgpt-border: light-dark(rgba(15, 23, 42, 0.13), rgba(255, 255, 255, 0.13)) !important;
+  --cgpt-border-strong: light-dark(rgba(15, 23, 42, 0.18), rgba(255, 255, 255, 0.18)) !important;
   --cgpt-hover: light-dark(rgba(15, 23, 42, 0.055), rgba(255, 255, 255, 0.07)) !important;
   --cgpt-active: light-dark(rgba(15, 23, 42, 0.085), rgba(255, 255, 255, 0.12)) !important;
-
+  --cgpt-think-blue: light-dark(#2563eb, #60a5fa) !important;
+  --cgpt-think-blue-soft: light-dark(rgba(37, 99, 235, 0.12), rgba(96, 165, 250, 0.18)) !important;
+  --cgpt-think-blue-hover: light-dark(rgba(37, 99, 235, 0.18), rgba(96, 165, 250, 0.24)) !important;
+  --cgpt-think-blue-border: light-dark(rgba(37, 99, 235, 0.32), rgba(96, 165, 250, 0.42)) !important;
+  --cgpt-think-blue-glow: light-dark(rgba(37, 99, 235, 0.16), rgba(96, 165, 250, 0.2)) !important;
   --cgpt-blur: 18px !important;
   --cgpt-blur-strong: 30px !important;
   --cgpt-radius: 16px !important;
@@ -35,11 +32,25 @@
   --cgpt-shadow: 0 16px 42px rgba(0, 0, 0, 0.19), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
   --cgpt-shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.14) !important;
 }
-
+/* @ Preserve any wallpaper background-image supplied on the document. */
 html,
 html.light,
 html.dark,
-body,
+body {
+  background-color: transparent !important;
+}
+html.light,
+html[data-theme="light"],
+body.light,
+body[data-theme="light"] {
+  color-scheme: light !important;
+}
+html.dark,
+html[data-theme="dark"],
+body.dark,
+body[data-theme="dark"] {
+  color-scheme: dark !important;
+}
 #main,
 main,
 #thread,
@@ -49,8 +60,30 @@ main,
   background: transparent !important;
   background-color: transparent !important;
 }
+/* @ Modern app-shell containers from the October 2026 ChatGPT layout. */
+#root,
+[data-app-shell-frame="true"],
+[data-app-shell-workspace-row="true"],
+[data-app-shell-page-surface="false"],
+[data-app-shell-frame="true"] main,
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"],
+[data-app-shell-frame="true"] [class*="Workspace-"],
+[data-app-shell-frame="true"] [class*="MainContentSurface-"],
+[data-app-shell-frame="true"] [class*="MainContentClip-"],
+aside[data-app-shell-left-panel-appearance],
+#app-shell-sidebar,
+#app-shell-sidebar .sidebar-navigation,
+#app-shell-sidebar [data-appearance="plain"],
+#app-shell-sidebar [data-app-navigation-rail],
+.thread-scroll-container,
+[data-thread-scroll-footer="true"],
+[data-app-shell-frame="true"] [class*="ComposerModeSurface-"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
 
-/* @Safe shell clears. Broad enough for transparency, not so broad that scroll layout dies in a ditch. */
+/* cgpt-main-surfaces $ Removes opaque surface fills while preserving page structure */
 .bg-token-main-surface-primary,
 .bg-token-main-surface-secondary,
 .bg-token-bg-primary,
@@ -67,202 +100,246 @@ main,
   background: transparent !important;
   background-color: transparent !important;
 }
-
-#thread-bottom + .text-token-text-secondary > div {
-  opacity: 0 !important;
-  pointer-events: none !important;
+/* cgpt-disclaimer $ Restores the thread disclaimer readability */
+[data-testid="thread-disclaimer"] > div > div > div > div {
+  background-color: light-dark(#fff, #000) !important;
 }
-
-/* cgpt-sidebar $ Frosted sidebar with safe scroll-edge glass helpers */
-/* @Styles only sidebar surfaces and ChatGPT's own scroll helper, not every sticky element */
-#stage-slideover-sidebar,
-#stage-sidebar,
-#stage-sidebar-header {
-  background: var(--cgpt-glass-weak) !important;
-  background-color: var(--cgpt-glass-weak) !important;
-  backdrop-filter: blur(var(--cgpt-blur)) saturate(118%) !important;
-  -webkit-backdrop-filter: blur(var(--cgpt-blur)) saturate(118%) !important;
-  border-inline-end: 1px solid var(--cgpt-border) !important;
-  box-shadow: 10px 0 32px rgba(0, 0, 0, 0.12) !important;
-  will-change: backdrop-filter !important;
-}
-
-#stage-slideover-sidebar > div,
-#stage-slideover-sidebar > div > div.opacity-100,
-#stage-sidebar > div,
-#stage-sidebar-tiny-bar,
-nav[aria-label="Chat history"],
-nav[aria-label="Navigation"],
-#history,
-#stage-slideover-sidebar h2,
-#stage-sidebar h2 {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-
-/* @Sticky sidebar blocks stay transparent. The scroll helper gives the fade only while ChatGPT shows it. */
-#sidebar-header,
-#sidebar-header > *,
-#sidebar-header a,
-#sidebar-header button,
-nav[aria-label="Chat history"] .sticky,
-nav[aria-label="Chat history"] > div,
-nav[aria-label="Chat history"] > div[class*="pt-(--sidebar-section-first-margin-top)"],
-nav[aria-label="Chat history"] > div[class*="tall:top-header-height"],
-nav[aria-label="Chat history"] > div[class*="tall:sticky"][class*="top-header-height"],
-[aria-label="Chat history"] > .bg-token-bg-elevated-secondary.sticky,
-[aria-label="Chat history"] > .tall\:sticky {
+/* cgpt-sidebar-base $ Keeps the main sidebar shell transparent */
+.sticky.top-0.z-30,
+#stage-sidebar .sticky.top-0.z-30,
+#stage-slideover-sidebar .sticky.top-0.z-30 {
+  position: sticky !important;
+  z-index: 30 !important;
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin-inline: 0 !important;
+  width: 100% !important;
+}
+/* cgpt-sidebar-pseudo $ Removes decorative sidebar pseudo-elements */
+.sticky.top-0.z-30::before,
+.sticky.top-0.z-30::after,
+#stage-sidebar .sticky.top-0.z-30::before,
+#stage-sidebar .sticky.top-0.z-30::after,
+#stage-slideover-sidebar .sticky.top-0.z-30::before,
+#stage-slideover-sidebar .sticky.top-0.z-30::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
   box-shadow: none !important;
 }
-
-/* @Keep the real list above the helper layer. */
-nav[aria-label="Chat history"] > div[class*="pt-(--sidebar-section-first-margin-top)"] ul,
-nav[aria-label="Chat history"] > div[class*="tall:top-header-height"] ul,
-nav[aria-label="Chat history"] > div[class*="tall:sticky"][class*="top-header-height"] ul {
+/* cgpt-sidebar-buttons $ Adds glass styling to sidebar header controls */
+#sidebar-header a[aria-label="Home"],
+#sidebar-header button[aria-label="Close sidebar"],
+#sidebar-header button[aria-label*="sidebar"],
+#page-header button[aria-label="Open sidebar"],
+#page-header button[aria-label="Close sidebar"],
+#page-header button[aria-label*="sidebar"],
+#page-header a[href="/"] {
+  background: var(--cgpt-sidebar-glass) !important;
+  background-color: var(--cgpt-sidebar-glass) !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(160%) !important;
+  border: 1px solid light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1)) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.18),
+    0 4px 10px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    backdrop-filter 180ms ease,
+    transform 140ms ease !important;
+}
+/* cgpt-sidebar-before-scroll $ Keeps header controls clean before sidebar scrolling */
+html.cgpt-sidebar-scroll-js:not(.cgpt-sidebar-scrolled) #sidebar-header a[aria-label="Home"],
+html.cgpt-sidebar-scroll-js:not(.cgpt-sidebar-scrolled) #sidebar-header button[aria-label="Close sidebar"],
+html.cgpt-sidebar-scroll-js:not(.cgpt-sidebar-scrolled) #sidebar-header button[aria-label*="sidebar"],
+html.cgpt-sidebar-scroll-js:not(.cgpt-sidebar-scrolled) #page-header button[aria-label="Open sidebar"],
+html.cgpt-sidebar-scroll-js:not(.cgpt-sidebar-scrolled) #page-header button[aria-label="Close sidebar"],
+html.cgpt-sidebar-scroll-js:not(.cgpt-sidebar-scrolled) #page-header button[aria-label*="sidebar"],
+html.cgpt-sidebar-scroll-js:not(.cgpt-sidebar-scrolled) #page-header a[href="/"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+/* cgpt-sidebar-after-scroll $ Restores sidebar glass controls after scrolling */
+html.cgpt-sidebar-scroll-js.cgpt-sidebar-scrolled #sidebar-header a[aria-label="Home"],
+html.cgpt-sidebar-scroll-js.cgpt-sidebar-scrolled #sidebar-header button[aria-label="Close sidebar"],
+html.cgpt-sidebar-scroll-js.cgpt-sidebar-scrolled #sidebar-header button[aria-label*="sidebar"],
+html.cgpt-sidebar-scroll-js.cgpt-sidebar-scrolled #page-header button[aria-label="Open sidebar"],
+html.cgpt-sidebar-scroll-js.cgpt-sidebar-scrolled #page-header button[aria-label="Close sidebar"],
+html.cgpt-sidebar-scroll-js.cgpt-sidebar-scrolled #page-header button[aria-label*="sidebar"],
+html.cgpt-sidebar-scroll-js.cgpt-sidebar-scrolled #page-header a[href="/"] {
+  background: var(--cgpt-sidebar-glass) !important;
+  background-color: var(--cgpt-sidebar-glass) !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(160%) !important;
+  border: 1px solid light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1)) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.18),
+    0 4px 10px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+/* cgpt-sidebar-hover $ Adds subtle hover feedback to sidebar controls */
+#sidebar-header a[aria-label="Home"]:hover,
+#sidebar-header button[aria-label="Close sidebar"]:hover,
+#sidebar-header button[aria-label*="sidebar"]:hover,
+#page-header button[aria-label="Open sidebar"]:hover,
+#page-header button[aria-label="Close sidebar"]:hover,
+#page-header button[aria-label*="sidebar"]:hover,
+#page-header a[href="/"]:hover {
+  background: light-dark(rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1)) !important;
+  border-color: var(--cgpt-border-strong) !important;
+}
+/* cgpt-sidebar-active $ Adds subtle press feedback to sidebar controls */
+#sidebar-header a[aria-label="Home"]:active,
+#sidebar-header button[aria-label="Close sidebar"]:active,
+#sidebar-header button[aria-label*="sidebar"]:active,
+#page-header button[aria-label="Open sidebar"]:active,
+#page-header button[aria-label="Close sidebar"]:active,
+#page-header button[aria-label*="sidebar"]:active,
+#page-header a[href="/"]:active {
+  transform: translateY(1px) !important;
+}
+/* cgpt-sidebar-section $ Styles the sticky New Chat and Search section */
+div[class*="tall:sticky"][class*="top-header-height"],
+div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"] {
+  position: sticky !important;
+  z-index: 20 !important;
+  background: var(--cgpt-sidebar-glass) !important;
+  background-color: var(--cgpt-sidebar-glass) !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(160%) !important;
+  border: 1px solid light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1)) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.18),
+    0 4px 10px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  margin-top: 0.25rem !important;
+  margin-inline: 0.35rem !important;
+  width: calc(100% - 0.7rem) !important;
+  padding-bottom: 0.3rem !important;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    backdrop-filter 180ms ease !important;
+}
+/* cgpt-sidebar-section-before-scroll $ Removes the section glass before scrolling */
+html.cgpt-sidebar-scroll-js:not(.cgpt-sidebar-scrolled) div[class*="tall:sticky"][class*="top-header-height"],
+html.cgpt-sidebar-scroll-js:not(.cgpt-sidebar-scrolled) div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+/* cgpt-sidebar-section-after-scroll $ Restores the section glass after scrolling */
+html.cgpt-sidebar-scroll-js.cgpt-sidebar-scrolled div[class*="tall:sticky"][class*="top-header-height"],
+html.cgpt-sidebar-scroll-js.cgpt-sidebar-scrolled div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"] {
+  background: var(--cgpt-sidebar-glass) !important;
+  background-color: var(--cgpt-sidebar-glass) !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(160%) !important;
+  border: 1px solid light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1)) !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.18),
+    0 4px 10px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+/* cgpt-sidebar-section-pseudo $ Removes section decorative pseudo-elements */
+div[class*="tall:sticky"][class*="top-header-height"]::before,
+div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"]::before,
+div[class*="tall:sticky"][class*="top-header-height"]::after,
+div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"]::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* cgpt-sidebar-section-hidden $ Hides decorative hidden sidebar layers */
+div[class*="tall:sticky"][class*="top-header-height"] > div[aria-hidden="true"],
+div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"] > div[aria-hidden="true"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+/* cgpt-sidebar-list $ Keeps sidebar navigation content above the glass */
+div[class*="tall:sticky"][class*="top-header-height"] > ul,
+div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"] > ul {
   position: relative !important;
   z-index: 2 !important;
   background: transparent !important;
   background-color: transparent !important;
-  background-image: none !important;
 }
-
-/* @Sidebar top scroll-glass helper. */
-nav[aria-label="Chat history"] > div[class*="pt-(--sidebar-section-first-margin-top)"] > div[aria-hidden="true"].pointer-events-none.absolute,
-nav[aria-label="Chat history"] > div[class*="tall:top-header-height"] > div[aria-hidden="true"].pointer-events-none.absolute,
-nav[aria-label="Chat history"] > div[class*="tall:sticky"][class*="top-header-height"] > div[aria-hidden="true"].pointer-events-none.absolute {
-  top: calc(-1 * var(--header-height, 3.5rem)) !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  inset-inline-start: 0 !important;
-  inset-inline-end: 0 !important;
-
-  height: calc(var(--header-height, 3.5rem) + 100%) !important;
-  min-height: calc(var(--header-height, 3.5rem) + 100%) !important;
-
-  z-index: 1 !important;
-  pointer-events: none !important;
-
-  background: var(--cgpt-edge-glass-soft) !important;
-  background-color: var(--cgpt-edge-glass-soft) !important;
-  background-image: linear-gradient(to bottom, light-dark(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.045)), light-dark(rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.1))) !important;
-
-  backdrop-filter: blur(22px) saturate(118%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(118%) !important;
-
-  border-bottom: 1px solid var(--cgpt-border) !important;
-
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-
-  transition:
-    opacity 180ms ease,
-    background-color 180ms ease,
-    background 180ms ease,
-    backdrop-filter 180ms ease,
-    -webkit-backdrop-filter 180ms ease,
-    box-shadow 180ms ease !important;
-}
-
-/* @Generic scroll-edge helpers elsewhere. */
-[aria-hidden="true"].pointer-events-none.absolute[class*="group-data-scrolled-from-top"],
-[aria-hidden="true"].pointer-events-none.absolute[class*="sharp-edge"],
-[aria-hidden="true"].pointer-events-none.absolute[class*="sticky-spacer"],
-[aria-hidden="true"].pointer-events-none.absolute[class*="will-change"],
-[aria-hidden="true"][class*="group-data-scrolled-from-top"][class*="opacity"],
-[aria-hidden="true"][class*="sharp-edge"][class*="opacity"] {
-  background: var(--cgpt-edge-glass) !important;
-  background-color: var(--cgpt-edge-glass) !important;
-  background-image: linear-gradient(to bottom, light-dark(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.045)), light-dark(rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.1))) !important;
-
-  backdrop-filter: blur(22px) saturate(118%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(118%) !important;
-
-  border-bottom: 1px solid var(--cgpt-border) !important;
-
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-
-  pointer-events: none !important;
-
-  transition:
-    opacity 180ms ease,
-    background-color 180ms ease,
-    background 180ms ease,
-    backdrop-filter 180ms ease,
-    -webkit-backdrop-filter 180ms ease,
-    box-shadow 180ms ease !important;
-}
-
-/* @Sidebar text readability.
-   Important: do not force white text in light mode. That is how the sidebar becomes ghost soup. */
-#sidebar-header {
-  position: relative !important;
-  z-index: 3 !important;
-}
-
-html.light #sidebar-header .header-wordmark,
-html.light #sidebar-header .header-wordmark span,
-html.light #sidebar-header a[aria-label="Home"],
-html.light .header-wordmark,
-html.light nav[aria-label="Chat history"] .truncate,
-html.light nav[aria-label="Navigation"] .truncate {
-  color: inherit !important;
-  text-shadow: none !important;
-}
-
-html.dark #sidebar-header .header-wordmark,
-html.dark #sidebar-header .header-wordmark span,
-html.dark #sidebar-header a[aria-label="Home"],
-html.dark .header-wordmark,
-html.dark nav[aria-label="Chat history"] .truncate,
-html.dark nav[aria-label="Navigation"] .truncate {
-  color: rgba(255, 255, 255, 0.94) !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28) !important;
-}
-
-[data-sidebar-item] {
-  border-radius: 12px !important;
+/* cgpt-sidebar-items $ Styles sidebar navigation item surfaces */
+div[class*="tall:sticky"][class*="top-header-height"] [data-sidebar-item],
+div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"] [data-sidebar-item] {
+  border-radius: 10px !important;
   background: transparent !important;
+  background-color: transparent !important;
   transition:
     background-color 140ms ease,
     box-shadow 140ms ease !important;
 }
-
-[data-sidebar-item]:hover {
+/* cgpt-sidebar-items-hover $ Adds sidebar item hover feedback */
+div[class*="tall:sticky"][class*="top-header-height"] [data-sidebar-item]:hover,
+div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"] [data-sidebar-item]:hover {
   background: var(--cgpt-hover) !important;
+  background-color: var(--cgpt-hover) !important;
   box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
 }
-
-[data-sidebar-item][data-active],
-[data-sidebar-item][aria-current="page"] {
-  background: var(--cgpt-active) !important;
-  box-shadow: inset 0 0 0 1px var(--cgpt-border-strong) !important;
-}
-
-/* cgpt-header $ Keeps page header background invisible and styles only Share / options buttons */
-/* @Removes header surface/background while preserving readable action buttons */
+/* cgpt-page-header $ Keeps the main chat header transparent */
 #page-header,
 #page-header[data-fixed-header],
 [data-voice-floating-orb-focus-background] > #page-header {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
-
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-
   border: 0 !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
 }
-
+/* cgpt-page-header-pseudo $ Removes decorative header overlays */
 #page-header::before,
 #page-header::after,
 #page-header > .pointer-events-none.absolute,
@@ -272,14 +349,12 @@ html.dark nav[aria-label="Navigation"] .truncate {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
-
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-
   border: 0 !important;
   box-shadow: none !important;
 }
-
+/* cgpt-header-actions $ Keeps header action containers transparent */
 #page-header [data-testid="thread-header-right-actions-container"],
 #page-header [data-testid="thread-header-right-actions"],
 #conversation-header-actions,
@@ -287,99 +362,51 @@ html.dark nav[aria-label="Navigation"] .truncate {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
-
   border: 0 !important;
   box-shadow: none !important;
 }
-
-/* @Share button */
+/* cgpt-header-buttons $ Adds glass styling to header action buttons */
 #page-header [data-testid="share-chat-button"],
-#conversation-header-actions [data-testid="share-chat-button"] {
-  color: light-dark(#111827, rgba(255, 255, 255, 0.94)) !important;
-
-  background: light-dark(rgba(255, 255, 255, 0.72), rgba(10, 10, 12, 0.62)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.72), rgba(10, 10, 12, 0.62)) !important;
-  background-image: linear-gradient(to bottom, light-dark(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.07)), light-dark(rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0))) !important;
-
-  backdrop-filter: blur(18px) saturate(118%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(118%) !important;
-
-  border: 1px solid var(--cgpt-border-strong) !important;
-  border-radius: 14px !important;
-
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-
-  transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    transform 140ms ease !important;
-}
-
-/* @Three dots button */
+#conversation-header-actions [data-testid="share-chat-button"],
 #page-header [data-testid="conversation-options-button"],
 #conversation-header-actions [data-testid="conversation-options-button"] {
   color: light-dark(#111827, rgba(255, 255, 255, 0.94)) !important;
-
-  background: light-dark(rgba(255, 255, 255, 0.62), rgba(10, 10, 12, 0.52)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.62), rgba(10, 10, 12, 0.52)) !important;
-  background-image: linear-gradient(to bottom, light-dark(rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06)), light-dark(rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.09))) !important;
-
-  backdrop-filter: blur(18px) saturate(118%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(118%) !important;
-
+  background: light-dark(rgba(255, 255, 255, 0.66), rgba(10, 10, 12, 0.56)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.66), rgba(10, 10, 12, 0.56)) !important;
+  background-image: linear-gradient(to bottom, light-dark(rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.06)), light-dark(rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.05))) !important;
+  backdrop-filter: blur(var(--cgpt-blur)) saturate(118%) !important;
+  -webkit-backdrop-filter: blur(var(--cgpt-blur)) saturate(118%) !important;
   border: 1px solid var(--cgpt-border-strong) !important;
   border-radius: 14px !important;
-
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-
   transition:
     background-color 140ms ease,
     border-color 140ms ease,
     transform 140ms ease !important;
 }
-
+/* cgpt-header-buttons-hover $ Adds header action hover feedback */
 #page-header [data-testid="share-chat-button"]:hover,
 #page-header [data-testid="share-chat-button"]:focus-visible,
 #page-header [data-testid="conversation-options-button"]:hover,
 #page-header [data-testid="conversation-options-button"]:focus-visible {
   color: light-dark(#020617, rgba(255, 255, 255, 0.98)) !important;
-
   background: light-dark(rgba(255, 255, 255, 0.82), rgba(18, 18, 24, 0.74)) !important;
   background-color: light-dark(rgba(255, 255, 255, 0.82), rgba(18, 18, 24, 0.74)) !important;
-
   border-color: light-dark(rgba(15, 23, 42, 0.2), rgba(255, 255, 255, 0.2)) !important;
-
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
-
+/* cgpt-header-buttons-active $ Adds header action press feedback */
 #page-header [data-testid="share-chat-button"]:active,
 #page-header [data-testid="conversation-options-button"]:active {
   transform: translateY(1px) !important;
-  background: light-dark(rgba(255, 255, 255, 0.88), rgba(8, 8, 10, 0.78)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.88), rgba(8, 8, 10, 0.78)) !important;
 }
-
+/* cgpt-header-icons $ Keeps header action icons aligned with button color */
 #page-header [data-testid="share-chat-button"] svg,
-#page-header [data-testid="conversation-options-button"] svg {
+#page-header [data-testid="conversation-options-button"] svg,
+#page-header [data-testid="share-chat-button"] div {
   color: currentColor !important;
   opacity: 0.95 !important;
 }
-
-#page-header [data-testid="share-chat-button"] div {
-  color: currentColor !important;
-}
-
-/* cgpt-search-sources-header $ Clears OLED variables and backgrounds for the Activity header */
-[data-testid="bar-search-sources-header"],
-[data-testid="bar-search-sources-header"] > div {
-  --main-surface-primary: #0000 !important;
-  background-color: #0000 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-/* cgpt-composer $ Translucent unified composer input surface */
-/* @Targets form[data-type="unified-composer"] and [data-composer-surface="true"] */
+/* cgpt-composer-base $ Removes opaque composer wrapper layers */
 #thread-bottom-container,
 #thread-bottom,
 #thread-bottom-container > div,
@@ -389,7 +416,7 @@ html.dark nav[aria-label="Navigation"] .truncate {
   background-image: none !important;
   box-shadow: none !important;
 }
-
+/* cgpt-composer-pseudo $ Removes decorative composer pseudo-elements */
 #thread-bottom-container::before,
 #thread-bottom-container::after,
 #thread-bottom::before,
@@ -398,31 +425,31 @@ html.dark nav[aria-label="Navigation"] .truncate {
   display: none !important;
   opacity: 0 !important;
 }
-
+/* cgpt-composer-fade $ Adds a subtle bottom fade behind the composer */
+#thread-bottom-container {
+  background: linear-gradient(to top, light-dark(rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.34)), transparent) !important;
+}
+/* cgpt-composer-surface $ Creates the main frosted glass composer */
 #thread-bottom-container [data-composer-surface="true"],
 form[data-type="unified-composer"] [data-composer-surface="true"] {
   background:
-    linear-gradient(to bottom, light-dark(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)), light-dark(rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.1))),
-    light-dark(rgba(255, 255, 255, 0.82), rgba(10, 10, 12, 0.82)) !important;
-
-  backdrop-filter: blur(100px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(100px) saturate(120%) !important;
-
+    linear-gradient(to bottom, light-dark(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)), light-dark(rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.1))), var(--cgpt-glass-panel-strong) !important;
+  background-color: var(--cgpt-glass-panel-strong) !important;
+  backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(120%) !important;
   border: 1px solid light-dark(rgba(15, 23, 42, 0.13), rgba(255, 255, 255, 0.16)) !important;
   border-radius: 28px !important;
-
   box-shadow:
-    0 0px 30px rgba(0, 0, 0, 0.32),
+    0 0 30px rgba(0, 0, 0, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 0 0 1px rgba(255, 255, 255, 0.035) !important;
 }
-
+/* cgpt-composer-editable $ Keeps composer text areas transparent */
 .wcDTda_prosemirror-parent,
-.vertical-scroll-fade-mask {
+form[data-type="unified-composer"] .vertical-scroll-fade-mask {
   -webkit-mask-image: none !important;
   mask-image: none !important;
 }
-
 form[data-type="unified-composer"] textarea,
 form[data-type="unified-composer"] [contenteditable="true"],
 form[data-type="unified-composer"] [role="textbox"],
@@ -438,12 +465,12 @@ form[data-type="unified-composer"] [role="textbox"],
   color: var(--cgpt-glass-text-primary) !important;
   caret-color: light-dark(#0f172a, #ffffff) !important;
 }
-
+/* cgpt-composer-placeholder $ Improves placeholder readability */
 [data-composer-surface="true"] .ProseMirror p.placeholder::before,
 [data-composer-surface="true"] .ProseMirror [data-placeholder]::before {
   color: light-dark(rgba(15, 23, 42, 0.55), rgba(248, 250, 252, 0.48)) !important;
 }
-
+/* cgpt-composer-controls $ Adds the shared glass treatment to composer controls */
 form[data-type="unified-composer"] .composer-btn,
 form[data-type="unified-composer"] .__composer-pill,
 form[data-type="unified-composer"] .__composer-pill-remove,
@@ -453,194 +480,240 @@ form[data-type="unified-composer"] .__composer-pill-remove,
 [data-composer-surface="true"] .__composer-pill-remove,
 [data-composer-surface="true"] #composer-plus-btn {
   background: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.075)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.075)) !important;
   border: 1px solid light-dark(rgba(15, 23, 42, 0.1), rgba(255, 255, 255, 0.13)) !important;
   color: var(--cgpt-glass-text-primary) !important;
   transition:
     background-color 140ms ease,
-    box-shadow 140ms ease !important;
+    background-image 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    color 140ms ease,
+    transform 140ms ease !important;
 }
-
+/* cgpt-composer-controls-hover $ Adds shared hover feedback to composer controls */
 form[data-type="unified-composer"] .composer-btn:hover,
 form[data-type="unified-composer"] .__composer-pill:hover,
 [data-composer-surface="true"] .composer-btn:hover,
 [data-composer-surface="true"] .__composer-pill:hover,
 [data-composer-surface="true"] #composer-plus-btn:hover {
   background: light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.13)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.13)) !important;
 }
-
+/* cgpt-think-off $ Keeps the Think toggle neutral when disabled */
+form[data-type="unified-composer"] .__composer-pill[aria-pressed="false"],
+[data-composer-surface="true"] .__composer-pill[aria-pressed="false"] {
+  color: var(--cgpt-glass-text-primary) !important;
+  background: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.075)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.075)) !important;
+  background-image: none !important;
+  border-color: light-dark(rgba(15, 23, 42, 0.1), rgba(255, 255, 255, 0.13)) !important;
+  box-shadow: none !important;
+}
+/* cgpt-think-off-hover $ Adds normal glass hover feedback to the disabled Think toggle */
+form[data-type="unified-composer"] .__composer-pill[aria-pressed="false"]:hover,
+[data-composer-surface="true"] .__composer-pill[aria-pressed="false"]:hover {
+  color: var(--cgpt-glass-text-primary) !important;
+  background: light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.13)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.13)) !important;
+  border-color: var(--cgpt-border-strong) !important;
+  box-shadow: none !important;
+}
+/* cgpt-think-on $ Gives the active Think toggle a blue glass accent */
+form[data-type="unified-composer"] .__composer-pill[aria-pressed="true"],
+[data-composer-surface="true"] .__composer-pill[aria-pressed="true"] {
+  color: var(--cgpt-think-blue) !important;
+  background: linear-gradient(to bottom, var(--cgpt-think-blue-soft), light-dark(rgba(255, 255, 255, 0.46), rgba(96, 165, 250, 0.1))) !important;
+  background-color: var(--cgpt-think-blue-soft) !important;
+  background-image: linear-gradient(to bottom, var(--cgpt-think-blue-soft), light-dark(rgba(255, 255, 255, 0.46), rgba(96, 165, 250, 0.1))) !important;
+  border-color: var(--cgpt-think-blue-border) !important;
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.12)),
+    0 0 0 1px var(--cgpt-think-blue-glow),
+    0 3px 12px var(--cgpt-think-blue-glow) !important;
+}
+/* cgpt-think-on-hover $ Strengthens the blue glass accent on hover */
+form[data-type="unified-composer"] .__composer-pill[aria-pressed="true"]:hover,
+[data-composer-surface="true"] .__composer-pill[aria-pressed="true"]:hover {
+  color: var(--cgpt-think-blue) !important;
+  background: linear-gradient(to bottom, var(--cgpt-think-blue-hover), light-dark(rgba(255, 255, 255, 0.52), rgba(96, 165, 250, 0.14))) !important;
+  background-color: var(--cgpt-think-blue-hover) !important;
+  background-image: linear-gradient(to bottom, var(--cgpt-think-blue-hover), light-dark(rgba(255, 255, 255, 0.52), rgba(96, 165, 250, 0.14))) !important;
+  border-color: var(--cgpt-think-blue-border) !important;
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.16)),
+    0 0 0 1px var(--cgpt-think-blue-glow),
+    0 4px 16px var(--cgpt-think-blue-glow) !important;
+}
+/* cgpt-think-icon $ Keeps the Think icon and label blue while active */
+form[data-type="unified-composer"] .__composer-pill[aria-pressed="true"] .__composer-pill-icon,
+form[data-type="unified-composer"] .__composer-pill[aria-pressed="true"] svg,
+[data-composer-surface="true"] .__composer-pill[aria-pressed="true"] .__composer-pill-icon,
+[data-composer-surface="true"] .__composer-pill[aria-pressed="true"] svg {
+  color: var(--cgpt-think-blue) !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+}
+/* cgpt-think-icon-off $ Softens the Think icon while inactive */
+form[data-type="unified-composer"] .__composer-pill[aria-pressed="false"] .__composer-pill-icon,
+form[data-type="unified-composer"] .__composer-pill[aria-pressed="false"] svg,
+[data-composer-surface="true"] .__composer-pill[aria-pressed="false"] .__composer-pill-icon,
+[data-composer-surface="true"] .__composer-pill[aria-pressed="false"] svg {
+  color: currentColor !important;
+  fill: currentColor !important;
+  opacity: 0.82 !important;
+}
+/* cgpt-composer-active $ Adds subtle press feedback to composer controls */
+form[data-type="unified-composer"] .__composer-pill:active,
+[data-composer-surface="true"] .__composer-pill:active {
+  transform: translateY(1px) !important;
+}
+/* cgpt-submit $ Adds depth to the composer submit button */
 form[data-type="unified-composer"] .composer-submit-button-color {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
 }
-
+/* cgpt-footer-actions $ Keeps composer footer actions transparent */
 [data-testid="composer-footer-actions"] {
   background: transparent !important;
+  background-color: transparent !important;
 }
-
-#thread-bottom-container {
-  background: linear-gradient(to top, light-dark(rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.34)), transparent) !important;
-}
-
-/* cgpt-messages $ Glass bubbles for chat messages */
-/* @User bubble uses .user-message-bubble-color, assistant uses .markdown */
+/* cgpt-messages $ Styles user and assistant messages as readable glass bubbles */
 .user-message-bubble-color,
 .bg-token-message-surface {
   background: light-dark(rgba(255, 255, 255, 0.45), rgba(20, 20, 20, 0.4)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.45), rgba(20, 20, 20, 0.4)) !important;
   backdrop-filter: blur(14px) saturate(112%) !important;
   -webkit-backdrop-filter: blur(14px) saturate(112%) !important;
   border: 1px solid var(--cgpt-border) !important;
-  box-shadow: var(--cgpt-shadow-soft) !important;
   border-radius: 1.375rem 1.375rem 0.25rem 1.375rem !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
 }
-
+/* cgpt-message-images $ Gives user message images a soft glass surface */
 [data-message-author-role="user"] .group\/message-image {
   background: light-dark(rgba(255, 255, 255, 0.3), rgba(20, 20, 20, 0.3)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.3), rgba(20, 20, 20, 0.3)) !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
   border-radius: 1.75rem !important;
 }
-
+/* cgpt-assistant-message $ Creates a readable glass panel for assistant responses */
 [data-message-author-role="assistant"] .markdown {
   width: fit-content !important;
   max-width: min(100%, 980px) !important;
   padding: 0.85rem 1rem !important;
   border-radius: 1.375rem 1.375rem 1.375rem 0.25rem !important;
   background: light-dark(rgba(255, 255, 255, 0.35), rgba(15, 15, 15, 0.3)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.35), rgba(15, 15, 15, 0.3)) !important;
   backdrop-filter: blur(12px) saturate(110%) !important;
   -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
   border: 1px solid var(--cgpt-border) !important;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12) !important;
 }
-
+/* cgpt-assistant-spacing-top $ Removes excess top spacing from assistant messages */
 [data-message-author-role="assistant"] .markdown > *:first-child {
   margin-top: 0 !important;
 }
-
+/* cgpt-assistant-spacing-bottom $ Removes excess bottom spacing from assistant messages */
 [data-message-author-role="assistant"] .markdown > *:last-child {
   margin-bottom: 0 !important;
 }
-
-[data-message-author-role="assistant"] pre,
-[data-message-author-role="assistant"] code,
-[data-message-author-role="assistant"] .markdown table {
-  background-color: light-dark(rgba(255, 255, 255, 0.9), rgba(11, 11, 11, 0.86)) !important;
-  border-color: var(--cgpt-border) !important;
-}
-
-[data-message-author-role="assistant"] .markdown pre {
-  backdrop-filter: blur(12px) saturate(110%) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
-}
-
-[data-message-author-role="assistant"] button[aria-label*="Copy"],
-button[aria-label*="Copy code"],
-[data-testid="copy-turn-action-button"] {
-  background: light-dark(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08)) !important;
-  backdrop-filter: blur(18px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(120%) !important;
-  border: 1px solid var(--cgpt-border) !important;
-  border-radius: 10px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-  color: var(--cgpt-glass-text-primary) !important;
-}
-
-[data-message-author-role="assistant"] button[aria-label*="Copy"]:hover,
-button[aria-label*="Copy code"]:hover,
-[data-testid="copy-turn-action-button"]:hover {
-  background: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.14)) !important;
-  border-color: var(--cgpt-border-strong) !important;
-}
-
+/* cgpt-message-actions $ Hides the auxiliary left-side conversation action row */
 .group\/conversation-turn > div > div.justify-start {
   opacity: 0 !important;
 }
-
-/* cgpt-code-header-glass $ Gives code block sticky headers readable glass surfaces */
-/* @Targets code block language header rows like CSS / Python and their Copy button */
-[data-message-author-role="assistant"] .markdown div[class*="sticky"] > div[class*="bg-token-bg-elevated-secondary"] {
+/* cgpt-code-blocks $ Gives code blocks a frosted glass frame */
+[data-message-author-role="assistant"] .markdown .border-token-border-light,
+[data-message-author-role="assistant"] pre > div > div > div > div > div > div.border-token-border-light {
+  border: 1px solid light-dark(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.14)) !important;
+  border-radius: 1.5rem !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.18),
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+/* cgpt-code-surface $ Adds glass depth to code editor surfaces */
+[data-message-author-role="assistant"] .markdown .bg-token-bg-elevated-secondary,
+[data-message-author-role="assistant"] pre > div > div > div > div > div > div > .bg-token-bg-elevated-secondary {
+  background: light-dark(rgba(255, 255, 255, 0.22), rgba(12, 12, 18, 0.42)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.22), rgba(12, 12, 18, 0.42)) !important;
+  background-image: linear-gradient(160deg, light-dark(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04)) 0%, light-dark(rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.08)) 100%) !important;
+  backdrop-filter: blur(20px) saturate(130%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(130%) brightness(1.04) !important;
+  border-radius: 1.5rem !important;
+  overflow: clip !important;
+}
+/* cgpt-code-transparent $ Removes nested opaque code editor backgrounds */
+[data-message-author-role="assistant"] .markdown .bg-token-bg-elevated-secondary .cm-editor,
+[data-message-author-role="assistant"] .markdown .bg-token-bg-elevated-secondary .cm-scroller,
+[data-message-author-role="assistant"] pre > div > div > div > div > div > div > .bg-token-bg-elevated-secondary pre.cm-content,
+[data-message-author-role="assistant"] .markdown .bg-token-bg-elevated-secondary code {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
 }
-
-[data-message-author-role="assistant"] .markdown div[class*="sticky"] > div[class*="bg-token-bg-elevated-secondary"] .text-token-text-primary {
-  background: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.58)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.58)) !important;
-  background-image: none !important;
+/* cgpt-copy-buttons $ Styles code copy controls as compact glass buttons */
+[data-message-author-role="assistant"] button[aria-label*="Copy"],
+button[aria-label*="Copy code"],
+[data-testid="copy-turn-action-button"],
+[data-message-author-role="assistant"] .markdown .bg-token-bg-elevated-secondary button[aria-label="Copy"] {
+  background: light-dark(rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.09)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.09)) !important;
+  backdrop-filter: blur(14px) saturate(118%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(118%) !important;
   border: 1px solid var(--cgpt-border) !important;
-  border-radius: 12px !important;
-  color: var(--cgpt-glass-text-primary) !important;
-
-  padding: 4px 12px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-
+  border-radius: 10px !important;
   box-shadow:
-    0 0px 18px light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.12)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-
-  backdrop-filter: blur(14px) saturate(116%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(116%) !important;
-}
-
-[data-message-author-role="assistant"] .markdown div[class*="sticky"] > div[class*="bg-token-bg-elevated-secondary"] svg {
-  color: inherit !important;
-  fill: currentColor !important;
-  width: 14px !important;
-  height: 14px !important;
-  margin: 0 !important;
-}
-
-[data-message-author-role="assistant"] .markdown div[class*="sticky"][class*="top-(--sticky-padding-top)"] button[aria-label="Copy"],
-[data-message-author-role="assistant"] .markdown div[class*="sticky"][class*="top-"][class*="z-"] button[aria-label="Copy"] {
-  background: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.58)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.58)) !important;
-  background-image: none !important;
-
-  border: 1px solid var(--cgpt-border) !important;
-  border-radius: 12px !important;
-
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.12) !important;
   color: var(--cgpt-glass-text-primary) !important;
-
-  box-shadow:
-    0 0px 18px light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.12)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-
-  backdrop-filter: blur(14px) saturate(116%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(116%) !important;
-
   transition:
     background-color 140ms ease,
     border-color 140ms ease,
     box-shadow 140ms ease,
     transform 140ms ease !important;
 }
-
-[data-message-author-role="assistant"] .markdown div[class*="sticky"][class*="top-(--sticky-padding-top)"] button[aria-label="Copy"]:hover,
-[data-message-author-role="assistant"] .markdown div[class*="sticky"][class*="top-"][class*="z-"] button[aria-label="Copy"]:hover {
-  background: light-dark(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.13)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.13)) !important;
+/* cgpt-copy-buttons-hover $ Adds copy button hover feedback */
+[data-message-author-role="assistant"] button[aria-label*="Copy"]:hover,
+button[aria-label*="Copy code"]:hover,
+[data-testid="copy-turn-action-button"]:hover,
+[data-message-author-role="assistant"] .markdown .bg-token-bg-elevated-secondary button[aria-label="Copy"]:hover {
+  background: light-dark(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.16)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.16)) !important;
   border-color: var(--cgpt-border-strong) !important;
+}
+/* cgpt-code-sticky $ Removes opaque sticky code surfaces */
+[data-message-author-role="assistant"] .markdown div[class*="sticky"] > div[class*="bg-token-bg-elevated-secondary"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+/* cgpt-code-sticky-controls $ Styles sticky code controls with readable glass */
+[data-message-author-role="assistant"] .markdown div[class*="sticky"] > div[class*="bg-token-bg-elevated-secondary"] .text-token-text-primary,
+[data-message-author-role="assistant"] .markdown div[class*="sticky"][class*="top-(--sticky-padding-top)"] button[aria-label="Copy"],
+[data-message-author-role="assistant"] .markdown div[class*="sticky"][class*="top-"][class*="z-"] button[aria-label="Copy"] {
+  background: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.58)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.58)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(14px) saturate(116%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(116%) !important;
+  border: 1px solid var(--cgpt-border) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 0 18px light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.12)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
   color: var(--cgpt-glass-text-primary) !important;
 }
-
-[data-message-author-role="assistant"] .markdown div[class*="sticky"][class*="top-(--sticky-padding-top)"] button[aria-label="Copy"]:active,
-[data-message-author-role="assistant"] .markdown div[class*="sticky"][class*="top-"][class*="z-"] button[aria-label="Copy"]:active {
-  transform: translateY(1px) !important;
-}
-
-/* cgpt-reasoning-drawer $ Frosted stage thread flyout */
-/* @Targets reasoning and thinking output */
+/* cgpt-flyout $ Styles reasoning and stage thread flyouts as glass panels */
 [data-testid="stage-thread-flyout"],
 [data-stage-thread-flyout="true"] {
   background: var(--cgpt-glass-weak) !important;
+  background-color: var(--cgpt-glass-weak) !important;
   backdrop-filter: blur(24px) saturate(118%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(118%) !important;
   border-left: 1px solid var(--cgpt-border) !important;
   box-shadow: -14px 0 42px rgba(0, 0, 0, 0.1) !important;
-  will-change: backdrop-filter !important;
 }
-
+/* cgpt-flyout-content $ Removes opaque nested flyout surfaces */
 [data-testid="stage-thread-flyout"] > div,
 [data-testid="stage-thread-flyout"] .flex.h-full.flex-col,
 [data-testid="screen-threadFlyOut"],
@@ -651,142 +724,168 @@ section[aria-label="Reasoning details"] > div {
   background-image: none !important;
   box-shadow: none !important;
 }
-
+/* cgpt-flyout-borders $ Keeps reasoning detail borders subtle */
 section[aria-label="Reasoning details"] [class*="border-"] {
   border-color: var(--cgpt-border) !important;
 }
-
-/* cgpt-popovers $ Strong frosted glass on Radix menus, tooltips and dialogs */
-/* @Keeps dropdown controls readable */
+/* cgpt-popovers $ Styles menus, dialogs, tooltips, and composer dropdowns as glass */
 [role="tooltip"],
-[class="tooltip"] {
-  background: var(--cgpt-glass-menu) !important;
-  backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(120%) !important;
-  border: 1px solid var(--cgpt-border-strong) !important;
-  box-shadow: var(--cgpt-shadow) !important;
-  color: var(--cgpt-glass-text-primary) !important;
-}
-
+[class="tooltip"],
 [data-radix-popper-content-wrapper] > div,
 [role="menu"],
 [role="dialog"],
-[role="alertdialog"] {
+[role="alertdialog"],
+form[data-type="unified-composer"] [role="listbox"],
+form[data-type="unified-composer"] ul,
+[data-radix-popper-content-wrapper] div[class*="bg-token-"],
+div[class*="popover"][class*="bg-token-"] {
   --main-surface-primary: var(--cgpt-glass-menu) !important;
   background: var(--cgpt-glass-menu) !important;
-  backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(122%) !important;
-  -webkit-backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(122%) !important;
-  border-color: var(--cgpt-border-strong) !important;
-  box-shadow: var(--cgpt-shadow) !important;
-}
-
-#modal-settings > div::before {
-  background-color: light-dark(rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.45)) !important;
-  backdrop-filter: blur(4px) !important;
-}
-
-#modal-settings [role="dialog"] {
-  background: var(--cgpt-glass-menu) !important;
+  background-color: var(--cgpt-glass-menu) !important;
+  background-image: none !important;
   backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(122%) !important;
   -webkit-backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(122%) !important;
   border: 1px solid var(--cgpt-border-strong) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--cgpt-shadow) !important;
+  color: var(--cgpt-glass-text-primary) !important;
 }
-
-/* cgpt-library $ Fixes Library artifact controls */
-/* @Targets [data-testid="artifacts-surface-top-controls"] */
-[data-testid="artifacts-surface-top-controls"],
-[data-testid="artifacts-surface-top-controls"] .bg-surface-primary,
-[data-testid="artifacts-surface-top-controls"] [class="bg-gradient"],
-[data-testid="artifacts-surface-top-controls"] [class*="from-token-bg"] {
+/* cgpt-settings-modal $ Adds a soft glass overlay to the settings modal */
+#modal-settings > div::before {
+  background-color: light-dark(rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.45)) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+/* cgpt-settings-page $ Clears opaque surfaces on the modern full-page Settings layout */
+#root:has(nav[aria-label="Settings"]) [data-app-shell-workspace-row="true"],
+#root:has(nav[aria-label="Settings"]) [class*="WorkspaceContent-"],
+#root:has(nav[aria-label="Settings"]) [class*="MainContentViewport-"],
+#root:has(nav[aria-label="Settings"]) [class*="MainContentFrame-"],
+#root:has(nav[aria-label="Settings"]) [class*="MainContentClip-"],
+#root:has(nav[aria-label="Settings"]) [data-app-shell-main-content-layout="full-bleed"],
+#root:has(nav[aria-label="Settings"]) [data-app-shell-main-content-top-fade],
+#root:has(nav[aria-label="Settings"]) [data-app-shell-focus-area="main"],
+#root:has(nav[aria-label="Settings"]) [data-app-shell-focus-area="main"] > div,
+#root:has(nav[aria-label="Settings"]) [data-codex-history-swipe-page="true"],
+#root:has(nav[aria-label="Settings"]) [data-codex-history-swipe-page="true"] > div,
+#root:has(nav[aria-label="Settings"]) [data-codex-history-swipe-page="true"] > div > .scrollbar-stable,
+#root:has(nav[aria-label="Settings"]) [class*="MainContentTopFade-"],
+#root:has(nav[aria-label="Settings"]) #app-shell-sidebar > .absolute.inset-0.bg-surface,
+#root:has(nav[aria-label="Settings"]) [data-sidebar-navigation-root="true"],
+#root:has(nav[aria-label="Settings"]) nav[aria-label="Settings"] {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
 }
 
-[data-testid="artifacts-surface-top-controls"] button.btn,
-[data-testid="artifacts-surface-top-controls"] .btn-ghost {
-  color: var(--cgpt-glass-text-primary) !important;
+/* cgpt-settings-page-fade $ Removes opaque decorative fades over settings content */
+#root:has(nav[aria-label="Settings"]) [class*="MainContentTopFade-"]::before,
+#root:has(nav[aria-label="Settings"]) [class*="MainContentTopFade-"]::after {
   background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  border-color: var(--cgpt-border) !important;
-  box-shadow: none !important;
 }
 
-[data-testid="artifacts-surface-top-controls"] button[aria-current="page"],
-[data-testid="artifacts-surface-top-controls"] .btn-primary-inverse,
-[data-testid="artifacts-surface-top-controls"] .bg-token-bg-tertiary {
-  color: var(--cgpt-glass-text-primary) !important;
-  background: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08)) !important;
+/* cgpt-settings-cards $ Renders settings cards as readable frosted glass */
+#root:has(nav[aria-label="Settings"]) section > div > div[style*="--color-background-panel"] {
+  background: var(--cgpt-glass-panel) !important;
+  background-color: var(--cgpt-glass-panel) !important;
   background-image: none !important;
-  border: 1px solid var(--cgpt-border-strong) !important;
-  backdrop-filter: blur(14px) saturate(1.16) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.16) !important;
-}
-
-[data-testid="artifacts-surface-top-controls"] .btn-ghost:hover,
-[data-testid="artifacts-surface-top-controls"] button[aria-label]:hover {
-  color: var(--cgpt-glass-text-primary) !important;
-  background: var(--cgpt-hover) !important;
-  border-color: var(--cgpt-border) !important;
-}
-
-[data-testid="artifacts-surface-top-controls"] [class*="bg-token-border"] {
-  background: var(--cgpt-border) !important;
-  background-color: var(--cgpt-border) !important;
-}
-
-#main button.btn-primary,
-main button.btn-primary {
-  color: var(--cgpt-glass-text-primary) !important;
-  background: light-dark(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.09)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.09)) !important;
-  background-image: none !important;
-  border: 1px solid var(--cgpt-border-strong) !important;
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-  backdrop-filter: blur(16px) saturate(1.18) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.18) !important;
-}
-
-#main button.btn-primary:hover,
-main button.btn-primary:hover {
-  background: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.14)) !important;
+  backdrop-filter: blur(var(--cgpt-blur)) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(var(--cgpt-blur)) saturate(120%) !important;
   border-color: var(--cgpt-border-strong) !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
 }
 
-/* cgpt-apps-page $ Fixes Apps page screen-arch header and Manage button */
-/* @Targets .screen-arch */
+/* cgpt-settings-search $ Makes the settings navigation search field translucent */
+#root:has(nav[aria-label="Settings"]) nav[aria-label="Settings"] [data-sidebar-header-search="true"] {
+  background: var(--cgpt-glass-weak) !important;
+  background-color: var(--cgpt-glass-weak) !important;
+  background-image: none !important;
+  backdrop-filter: blur(var(--cgpt-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--cgpt-blur)) !important;
+  border: 1px solid var(--cgpt-border) !important;
+}
+
+/* cgpt-settings-fallback $ Keeps settings cards legible without backdrop blur */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #root:has(nav[aria-label="Settings"]) section > div > div[style*="--color-background-panel"] {
+    background: var(--cgpt-glass-panel-strong) !important;
+    background-color: var(--cgpt-glass-panel-strong) !important;
+  }
+}
+
+/* cgpt-popover-text $ Keeps composer popover text readable */
+form[data-type="unified-composer"] [role="listbox"] input,
+form[data-type="unified-composer"] [role="listbox"] div {
+  color: var(--cgpt-glass-text-primary) !important;
+}
+/* cgpt-pages $ Clears opaque page-specific surfaces */
+[data-testid="bar-search-sources-header"],
+[data-testid="bar-search-sources-header"] > div,
+[data-testid="artifacts-surface-top-controls"],
+[data-testid="artifacts-surface-top-controls"] .bg-surface-primary,
+[data-testid="artifacts-surface-top-controls"] [class="bg-gradient"],
+[data-testid="artifacts-surface-top-controls"] [class*="from-token-bg"],
 .screen-arch,
 .screen-arch.bg-surface-primary,
 .screen-arch > div {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
-  box-shadow: none !important;
   border-color: transparent !important;
+  box-shadow: none !important;
 }
-
-.screen-arch button,
-.screen-arch .btn-ghost {
+/* cgpt-page-buttons $ Gives page action buttons a consistent glass surface */
+[data-testid="artifacts-surface-top-controls"] button.btn,
+[data-testid="artifacts-surface-top-controls"] .btn-ghost {
   color: var(--cgpt-glass-text-primary) !important;
-  background: light-dark(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.055)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.055)) !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  border: 1px solid var(--cgpt-border) !important;
-  border-radius: 12px !important;
-  backdrop-filter: blur(14px) saturate(1.16) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.16) !important;
+  border-color: var(--cgpt-border) !important;
+  box-shadow: none !important;
 }
-
+/* cgpt-page-primary-buttons $ Gives primary page controls a glass appearance */
+[data-testid="artifacts-surface-top-controls"] button[aria-current="page"],
+[data-testid="artifacts-surface-top-controls"] .btn-primary-inverse,
+[data-testid="artifacts-surface-top-controls"] .bg-token-bg-tertiary,
+.screen-arch button,
+.screen-arch .btn-ghost,
+#main button.btn-primary,
+main button.btn-primary,
+#main button.btn-secondary,
+main button.btn-secondary,
+#main .btn-secondary,
+main .btn-secondary {
+  color: var(--cgpt-glass-text-primary) !important;
+  background: light-dark(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.085)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.085)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(16px) saturate(116%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(116%) !important;
+  border: 1px solid var(--cgpt-border-strong) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+/* cgpt-page-buttons-hover $ Adds hover feedback to page action buttons */
+[data-testid="artifacts-surface-top-controls"] .btn-ghost:hover,
+[data-testid="artifacts-surface-top-controls"] button[aria-label]:hover,
 .screen-arch button:hover,
-.screen-arch .btn-ghost:hover {
+.screen-arch .btn-ghost:hover,
+#main button.btn-primary:hover,
+main button.btn-primary:hover,
+#main button.btn-secondary:hover,
+main button.btn-secondary:hover {
   background: var(--cgpt-hover) !important;
+  background-color: var(--cgpt-hover) !important;
   border-color: var(--cgpt-border-strong) !important;
+  color: var(--cgpt-glass-text-primary) !important;
 }
-
+/* cgpt-search-input $ Styles GPT and page search fields as glass */
 #main input[type="search"],
 main input[type="search"],
 input[aria-label="Search GPTs"][role="combobox"] {
@@ -794,50 +893,49 @@ input[aria-label="Search GPTs"][role="combobox"] {
   background: light-dark(rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.07)) !important;
   background-color: light-dark(rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.07)) !important;
   background-image: none !important;
+  backdrop-filter: blur(18px) saturate(118%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(118%) !important;
   border: 1px solid var(--cgpt-border-strong) !important;
   border-radius: 14px !important;
   box-shadow:
     0 10px 28px rgba(0, 0, 0, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(18px) saturate(1.18) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.18) !important;
 }
-
+/* cgpt-search-placeholder $ Styles search field placeholders */
 #main input[type="search"]::placeholder,
 input[aria-label="Search GPTs"][role="combobox"]::placeholder {
   color: var(--cgpt-glass-text-muted) !important;
 }
-
-/* cgpt-gpts-page $ Fixes /gpts category pill row and secondary action buttons */
-/* @Targets no-scrollbar flex scroll pill row */
+/* cgpt-tabs $ Styles horizontal page tabs as a compact glass rail */
 .no-scrollbar.flex[class*="scroll-m-5"][class*="gap-1"] {
   position: relative !important;
   z-index: 2 !important;
   background: light-dark(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.035)) !important;
   background-color: light-dark(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.035)) !important;
   background-image: none !important;
+  backdrop-filter: blur(16px) saturate(114%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(114%) !important;
   border: 1px solid var(--cgpt-border) !important;
   border-radius: 999px !important;
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-  backdrop-filter: blur(16px) saturate(1.14) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.14) !important;
-  padding: 0.35rem !important;
   gap: 0.35rem !important;
   overflow-x: auto !important;
   overflow-y: visible !important;
+  padding: 0.35rem !important;
 }
-
+/* cgpt-tabs-items $ Keeps page tab items transparent until selected */
 .no-scrollbar.flex[class*="scroll-m-5"][class*="gap-1"] > div {
   color: var(--cgpt-glass-text-secondary) !important;
   background: transparent !important;
+  background-color: transparent !important;
   border-color: transparent !important;
   border-radius: 999px !important;
-  white-space: nowrap !important;
   flex: 0 0 auto !important;
+  white-space: nowrap !important;
 }
-
+/* cgpt-tabs-selected $ Highlights selected page tabs */
 .no-scrollbar.flex[class*="scroll-m-5"][class*="gap-1"] > div.bg-token-bg-tertiary,
 .no-scrollbar.flex[class*="scroll-m-5"][class*="gap-1"] > div[class*="border-token-text-primary"] {
   color: var(--cgpt-glass-text-primary) !important;
@@ -845,37 +943,7 @@ input[aria-label="Search GPTs"][role="combobox"]::placeholder {
   background-color: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.1)) !important;
   border-color: var(--cgpt-border-strong) !important;
 }
-
-.no-scrollbar.flex[class*="scroll-m-5"][class*="gap-1"] > div:hover {
-  color: var(--cgpt-glass-text-primary) !important;
-  background: var(--cgpt-hover) !important;
-}
-
-#main button.btn-secondary,
-main button.btn-secondary,
-#main .btn-secondary,
-main .btn-secondary {
-  color: var(--cgpt-glass-text-primary) !important;
-  background: light-dark(rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.075)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.075)) !important;
-  background-image: none !important;
-  border: 1px solid var(--cgpt-border) !important;
-  border-radius: 14px !important;
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(16px) saturate(1.16) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.16) !important;
-}
-
-#main button.btn-secondary:hover,
-main button.btn-secondary:hover {
-  background: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.13)) !important;
-  border-color: var(--cgpt-border-strong) !important;
-}
-
-/* cgpt-decorative $ Softens full-bleed model splash image and hides floating upgrade badge */
-/* @Masks body picture */
+/* cgpt-decorative-image $ Softens decorative splash artwork without affecting interaction */
 body > picture {
   opacity: 0.65 !important;
   mask-image: radial-gradient(circle, #000 25%, transparent 85%) !important;
@@ -883,13 +951,284 @@ body > picture {
   mask-size: cover !important;
   pointer-events: none !important;
 }
-
+/* cgpt-upgrade-badge $ Hides the floating upgrade badge */
 button.flex.h-6.w-6.items-center.justify-center.rounded-full.border.border-token-border-light {
   display: none !important;
 }
+/* cgpt-modern-sidebar-backdrop $ Removes the opaque overlay over the new navigation sidebar */
+[data-app-shell-frame="true"] aside[data-app-shell-left-panel-appearance],
+[data-app-shell-frame="true"] aside[data-app-shell-left-panel-appearance] > .max-w-full,
+[data-app-shell-frame="true"] #app-shell-sidebar,
+[data-app-shell-frame="true"] #app-shell-sidebar > .absolute.inset-0.bg-surface,
+[data-app-shell-frame="true"] #app-shell-sidebar nav[data-app-navigation-rail="true"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
 
-/* cgpt-fallback $ Semi-solid fallback when backdrop-filter is unavailable */
-/* @Keeps glass surfaces readable */
+/* cgpt-modern-footer-backdrop $ Clears the thread footer's opaque background without moving controls */
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"],
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] > div.bg-surface,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] [data-pip-obstacle="thread-footer"],
+[data-app-shell-frame="true"] .thread-scroll-container div.pointer-events-none.sticky.bottom-0,
+[data-app-shell-frame="true"] .thread-scroll-container div.pointer-events-none.sticky.bottom-0 > div.bg-gradient-to-t {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-modern-thread-composer $ Keeps the thread composer frosted while removing its solid-black wrapper */
+[data-app-shell-frame="true"] form[data-composer-placement="thread"],
+[data-app-shell-frame="true"] form[data-composer-placement="thread"] [class*="ComposerModeSurface-"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+[data-app-shell-frame="true"] form[data-composer-placement="thread"] [data-composer-surface-variant] {
+  background: light-dark(rgba(255, 255, 255, 0.62), rgba(18, 24, 23, 0.5)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.62), rgba(18, 24, 23, 0.5)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(28px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(125%) !important;
+  border-color: var(--cgpt-border-strong) !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+}
+
+/* cgpt-modern-sidebar $ Preserves transparent navigation with readable hover and active states */
+#app-shell-sidebar .sidebar-item {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 10px !important;
+}
+
+#app-shell-sidebar .sidebar-item:hover,
+#app-shell-sidebar .sidebar-item:focus-visible,
+#app-shell-sidebar .sidebar-item[aria-current="page"] {
+  background: var(--cgpt-hover) !important;
+  background-color: var(--cgpt-hover) !important;
+}
+
+#app-shell-sidebar .sidebar-item:focus-visible {
+  outline: 2px solid var(--cgpt-think-blue) !important;
+  outline-offset: -2px !important;
+}
+
+/* cgpt-modern-composer $ Adds frosted glass to both compact and expanded ChatGPT composers */
+[data-app-shell-frame="true"] [data-composer-surface-variant] {
+  background: var(--cgpt-glass-panel-strong) !important;
+  background-color: var(--cgpt-glass-panel-strong) !important;
+  background-image: none !important;
+  backdrop-filter: blur(32px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(125%) !important;
+  border: 1px solid var(--cgpt-border-strong) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+}
+
+[data-app-shell-frame="true"] [data-composer-surface-variant]:focus-within {
+  border-color: var(--cgpt-border-strong) !important;
+}
+
+[data-app-shell-frame="true"] [data-composer-body],
+[data-app-shell-frame="true"] [data-composer-layout] [role="textbox"],
+[data-app-shell-frame="true"] [data-composer-layout] .ProseMirror {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+[data-app-shell-frame="true"] [data-composer-layout] [role="textbox"] {
+  color: var(--cgpt-glass-text-primary) !important;
+  caret-color: var(--cgpt-glass-text-primary) !important;
+}
+
+[data-app-shell-frame="true"] [data-composer-layout] [role="textbox"] [data-placeholder]::before {
+  color: var(--cgpt-glass-text-muted) !important;
+}
+
+/* cgpt-modern-composer-buttons $ Keeps composer ghost controls legible without overriding primary actions */
+[data-app-shell-frame="true"] [data-composer-layout] button:is([aria-label="Add files and more"], [aria-label="Select ChatGPT model"], [aria-label="Dictate"], [aria-label="Expand"]) {
+  background: var(--cgpt-glass-weak) !important;
+  background-color: var(--cgpt-glass-weak) !important;
+  border: 1px solid var(--cgpt-border) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+
+[data-app-shell-frame="true"] [data-composer-layout] button:is([aria-label="Add files and more"], [aria-label="Select ChatGPT model"], [aria-label="Dictate"], [aria-label="Expand"]):hover {
+  background: var(--cgpt-hover) !important;
+  background-color: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border-strong) !important;
+}
+
+/* cgpt-modern-messages $ Restores readable glass bubbles for the new message markup */
+[data-app-shell-frame="true"] [data-user-message-bubble="true"] {
+  background: var(--cgpt-glass-panel) !important;
+  background-color: var(--cgpt-glass-panel) !important;
+  background-image: none !important;
+  backdrop-filter: blur(20px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(115%) !important;
+  border: 1px solid var(--cgpt-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+
+[data-app-shell-frame="true"] [data-content-search-unit-key$=":assistant"] [data-markdown-text-style="assistant-message"] {
+  background: var(--cgpt-glass-panel) !important;
+  background-color: var(--cgpt-glass-panel) !important;
+  backdrop-filter: blur(20px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(115%) !important;
+  border: 1px solid var(--cgpt-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  padding: 1rem !important;
+}
+
+/* cgpt-modern-code $ Keeps code and inline editing surfaces distinct from transparent message backgrounds */
+[data-app-shell-frame="true"] [data-markdown-text-style="assistant-message"] pre,
+[data-app-shell-frame="true"] [class*="CodeSurface-"] {
+  background: var(--cgpt-glass-panel-strong) !important;
+  background-color: var(--cgpt-glass-panel-strong) !important;
+  border: 1px solid var(--cgpt-border) !important;
+  border-radius: 14px !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+
+/* cgpt-modern-header $ Restores transparent titlebars and subtle glass action buttons */
+[data-app-shell-frame="true"] header [data-app-shell-header-slot-content="true"] button[data-variant="ghost"] {
+  background: var(--cgpt-glass-weak) !important;
+  background-color: var(--cgpt-glass-weak) !important;
+  border: 1px solid var(--cgpt-border) !important;
+  border-radius: 12px !important;
+}
+
+[data-app-shell-frame="true"] header [data-app-shell-header-slot-content="true"] button[data-variant="ghost"]:hover {
+  background: var(--cgpt-hover) !important;
+  background-color: var(--cgpt-hover) !important;
+}
+
+/* cgpt-project-titlebar $ Removes the full-width opaque strip behind project breadcrumbs */
+[data-app-shell-main-titlebar="true"] [data-app-shell-thread-content-overlap="true"]:has(> nav[aria-label="Breadcrumb"]),
+[data-app-shell-main-titlebar="true"] [data-app-shell-header-obstacle="true"] [class*="browser:bg-surface"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-project-breadcrumb $ Styles project names as compact frosted-glass pills */
+[data-app-shell-main-titlebar="true"] nav[aria-label="Breadcrumb"] > a {
+  color: var(--cgpt-glass-text-primary) !important;
+  background: light-dark(rgba(255, 255, 255, 0.37), rgba(255, 255, 255, 0.065)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.37), rgba(255, 255, 255, 0.065)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(18px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(115%) !important;
+  border: 1px solid var(--cgpt-border) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease !important;
+}
+
+/* cgpt-project-breadcrumb-hover $ Adds subtle interactive feedback to project titles */
+[data-app-shell-main-titlebar="true"] nav[aria-label="Breadcrumb"] > a:hover,
+[data-app-shell-main-titlebar="true"] nav[aria-label="Breadcrumb"] > a:focus-visible {
+  background: light-dark(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.12)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.12)) !important;
+  border-color: var(--cgpt-border-strong) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09) !important;
+}
+
+/* cgpt-project-titlebar-actions $ Makes More and Share distinct glass controls */
+[data-app-shell-main-titlebar="true"] [data-app-shell-header-obstacle="true"] button:is([aria-label="More"], [aria-label="Share"]) {
+  color: var(--cgpt-glass-text-primary) !important;
+  background: light-dark(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.065)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.065)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(18px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(115%) !important;
+  border: 1px solid var(--cgpt-border) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease !important;
+}
+
+/* cgpt-project-titlebar-actions-hover $ Keeps project menu and Share buttons visible on hover */
+[data-app-shell-main-titlebar="true"] [data-app-shell-header-obstacle="true"] button:is([aria-label="More"], [aria-label="Share"]):is(:hover, :focus-visible) {
+  background: light-dark(rgba(255, 255, 255, 0.59), rgba(255, 255, 255, 0.13)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.59), rgba(255, 255, 255, 0.13)) !important;
+  border-color: var(--cgpt-border-strong) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09) !important;
+}
+
+/* cgpt-composer-footer-clear $ Removes the dark capsule behind the reasoning and microphone controls */
+[data-app-shell-frame="true"] [data-composer-footer-responsive] [class*="composer-layout-surface-background"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-composer-model-clear $ Keeps the model selector clean without a second opaque pill */
+[data-app-shell-frame="true"] [data-composer-footer-responsive] button[data-codex-intelligence-trigger="true"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-app-shell-frame="true"] [data-composer-footer-responsive] button[data-codex-intelligence-trigger="true"]:is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+  background-color: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border) !important;
+}
+
+/* cgpt-composer-soft-glass $ Reduces the heavy dark fill on the modern thread composer */
+[data-app-shell-frame="true"] form[data-composer-placement="thread"] [data-composer-surface-variant] {
+  background: light-dark(rgba(255, 255, 255, 0.66), rgba(24, 28, 38, 0.58)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.66), rgba(24, 28, 38, 0.58)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(115%) !important;
+  border-color: var(--cgpt-border) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* cgpt-modern-fallback $ Provides opaque-enough panels when backdrop blur is unavailable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-app-shell-frame="true"] [data-composer-surface-variant],
+  [data-app-shell-frame="true"] [data-user-message-bubble="true"],
+  [data-app-shell-frame="true"] [data-content-search-unit-key$=":assistant"] [data-markdown-text-style="assistant-message"] {
+    background: var(--cgpt-glass-menu) !important;
+    background-color: var(--cgpt-glass-menu) !important;
+  }
+}
+
+/* cgpt-modern-reduced-motion $ Removes extra transitions for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-app-shell-frame="true"] [data-composer-surface-variant],
+  #app-shell-sidebar .sidebar-item,
+  [data-app-shell-frame="true"] [data-composer-layout] button:is([aria-label="Add files and more"], [aria-label="Select ChatGPT model"], [aria-label="Dictate"], [aria-label="Expand"]) {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
+/* cgpt-fallback $ Uses semi-solid surfaces when backdrop-filter is unavailable */
 @supports not (backdrop-filter: blur(1px)) {
   #stage-slideover-sidebar,
   form[data-type="unified-composer"] [data-composer-surface="true"],
@@ -899,15 +1238,546 @@ button.flex.h-6.w-6.items-center.justify-center.rounded-full.border.border-token
   [role="menu"],
   [role="dialog"] {
     background: light-dark(#ffffffe8, #121212e8) !important;
+    background-color: light-dark(#ffffffe8, #121212e8) !important;
   }
 }
-
-/* cgpt-reduced-motion $ Collapses transitions and animations for users who prefer reduced motion */
+/* cgpt-reduced-motion $ Respects the user's reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :root {
+    scroll-behavior: auto !important;
+  }
+  .sticky.top-0.z-30,
+  div[class*="tall:sticky"][class*="top-header-height"],
+  div[class*="pt-(--sidebar-section-first-margin-top)"][class*="tall:sticky"],
+  #sidebar-header a[aria-label="Home"],
+  #sidebar-header button[aria-label="Close sidebar"],
+  #sidebar-header button[aria-label*="sidebar"],
+  #page-header button[aria-label="Open sidebar"],
+  #page-header button[aria-label="Close sidebar"],
+  #page-header button[aria-label*="sidebar"],
+  #page-header a[href="/"],
+  #page-header [data-testid="share-chat-button"],
+  #page-header [data-testid="conversation-options-button"],
+  form[data-type="unified-composer"] .__composer-pill,
+  [data-composer-surface="true"] .__composer-pill {
     transition-duration: 0.001ms !important;
     animation-duration: 0.001ms !important;
   }
+}
+/* cgpt-hide-disclaimer $ Hides the "I know ChatGPT can make mistakes" hint */
+[data-testid="thread-disclaimer"] {
+  display: none !important;
+}
+
+/* cgpt-dec-shell $ Clears December app-shell wrappers, not all bg-surface elements */
+[data-app-shell-frame="true"] > [data-app-shell-workspace-row="true"],
+[data-app-shell-frame="true"] > [data-app-shell-workspace-row="true"] > aside.app-shell-left-panel,
+[data-app-shell-frame="true"] aside.app-shell-left-panel > .max-w-full,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"],
+[data-app-shell-frame="true"] main[data-app-shell-main-surface],
+[data-app-shell-frame="true"] [data-app-shell-main-pane="true"],
+[data-app-shell-frame="true"] [data-app-shell-main-pane="true"] > div,
+[data-app-shell-frame="true"] [data-app-shell-main-pane="true"] [data-app-shell-focus-area="main"],
+[data-app-shell-frame="true"] [data-app-shell-main-pane="true"] [role="main"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dec-sidebar $ Supports the new navigation root, scroll container and rail */
+[data-app-shell-frame="true"] #app-shell-sidebar > .absolute.inset-0.bg-surface,
+[data-app-shell-frame="true"] #app-shell-sidebar [data-sidebar-navigation-root="true"],
+[data-app-shell-frame="true"] #app-shell-sidebar [data-sidebar-primary-navigation="true"],
+[data-app-shell-frame="true"] #app-shell-sidebar [data-app-action-sidebar-scroll],
+[data-app-shell-frame="true"] #app-shell-sidebar nav[data-app-navigation-rail="true"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dec-sidebar-active $ Distinguishes selected rows without changing layout */
+#app-shell-sidebar .sidebar-item:is([aria-current="page"], [aria-current="true"], [data-selected]:not([data-selected="false"])),
+#app-shell-sidebar .sidebar-item[data-state="open"] {
+  background: var(--cgpt-active) !important;
+}
+#app-shell-sidebar .sidebar-item:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: var(--cgpt-hover) !important;
+}
+#app-shell-sidebar [data-app-action-sidebar-section-toggle]:hover {
+  background: var(--cgpt-hover) !important;
+}
+
+/* cgpt-dec-header $ Clears the new titlebar tint and its purely decorative fade */
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"],
+[data-app-shell-frame="true"] [data-app-shell-page-header="true"],
+[data-app-shell-frame="true"] [data-app-shell-header-toolbar="true"],
+[data-app-shell-frame="true"] [data-app-shell-fade="true"],
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"] .bg-surface:has(> button[aria-label="Show sidebar"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dec-header-controls $ Glass treatment for actual sidebar and toolbar controls */
+[data-app-shell-frame="true"] button[data-app-shell-sidebar-trigger="true"],
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"] button[data-variant="ghost"],
+[data-app-shell-frame="true"] #app-shell-sidebar button[aria-label="Usage"] {
+  background: var(--cgpt-glass-weak) !important;
+  backdrop-filter: blur(var(--cgpt-blur)) saturate(118%) !important;
+  -webkit-backdrop-filter: blur(var(--cgpt-blur)) saturate(118%) !important;
+  border-color: var(--cgpt-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+[data-app-shell-frame="true"] button[data-app-shell-sidebar-trigger="true"]:is(:hover, :focus-visible),
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"] button[data-variant="ghost"]:is(:hover, :focus-visible, [data-state="open"]),
+[data-app-shell-frame="true"] #app-shell-sidebar button[aria-label="Usage"]:is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border-strong) !important;
+}
+
+/* cgpt-dec-home $ Clears the mobile sticky composer wrapper and home layout */
+[data-app-shell-frame="true"] [class~="group/home-composer-layout"],
+[data-app-shell-frame="true"] [class~="group/home-composer-layout"] div:has(> [data-streamed-home-composer]),
+[data-app-shell-frame="true"] [data-streamed-home-composer],
+[data-app-shell-frame="true"] [data-home-feed-composer="true"],
+[data-app-shell-frame="true"] [data-home-below-composer],
+[data-app-shell-frame="true"] form[data-chatgpt-composer] {
+  background: transparent !important;
+}
+
+/* cgpt-dec-composer $ One glass surface for new home and thread composers */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-surface-variant] {
+  background: light-dark(rgba(255, 255, 255, 0.66), rgba(24, 28, 38, 0.58)) !important;
+  backdrop-filter: blur(24px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(115%) !important;
+  border: 1px solid var(--cgpt-border-strong) !important;
+  border-radius: var(--cgpt-radius-lg) !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-surface-variant]:focus-within {
+  border-color: var(--cgpt-think-blue-border) !important;
+}
+
+/* cgpt-dec-composer-inner $ Clears structural layers; preserves attachment cards and primary buttons */
+[data-app-shell-frame="true"]
+  form[data-chatgpt-composer]
+  :is(
+    [data-composer-body],
+    [data-composer-input],
+    [data-composer-input-layout],
+    [data-composer-footer-responsive],
+    [data-composer-leading-controls],
+    [data-composer-trailing-controls],
+    [data-composer-model-picker]
+  ),
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [class~="composer-layout-surface-background"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-markdown][contenteditable="true"] {
+  background: transparent !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  caret-color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-markdown] [data-placeholder]::before {
+  color: var(--cgpt-glass-text-muted) !important;
+}
+
+/* cgpt-dec-composer-controls $ Styles stable action attributes rather than hashed CSS classes */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button:is([data-composer-navigation-target="add-context"], [data-dictation-button="idle"], [aria-label="Expand"]) {
+  background: var(--cgpt-glass-weak) !important;
+  border-color: var(--cgpt-border) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"]
+  form[data-chatgpt-composer]
+  button:is([data-composer-navigation-target="add-context"], [data-dictation-button="idle"], [aria-label="Expand"]):not(:disabled):is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border-strong) !important;
+}
+
+/* cgpt-dec-reasoning $ New reasoning picker replaces the older Think toggle */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target="reasoning"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target="reasoning"]:is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border) !important;
+}
+/* @ Only High is confirmed in the capture; other efforts keep native styling. */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target="reasoning"][data-selected-reasoning-effort="high"] {
+  color: var(--cgpt-think-blue) !important;
+  background: var(--cgpt-think-blue-soft) !important;
+  border-color: var(--cgpt-think-blue-border) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target="reasoning"][data-selected-reasoning-effort="high"]:is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-think-blue-hover) !important;
+}
+
+/* cgpt-dec-attachments $ Keeps pasted-text and other attachment cards distinct */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-attachments] .composer-attachment-surface {
+  background: var(--cgpt-glass-panel) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[type="submit"]:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* cgpt-dec-fallback $ Keep the surface readable where blur is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-surface-variant] {
+    background: var(--cgpt-glass-menu) !important;
+  }
+  [data-app-shell-frame="true"] [data-app-shell-titlebar="true"] button[data-variant="ghost"] {
+    background: var(--cgpt-glass-panel-strong) !important;
+  }
+}
+/* cgpt-dec-accessibility $ Keep keyboard focus and respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-surface-variant],
+  [data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target],
+  [data-app-shell-frame="true"] button[data-app-shell-sidebar-trigger="true"] {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
+/* @ December 12, 2026 - revision 2: conversation code blocks and footer */
+/* cgpt-dec-thread-footer-outer $ Clears the new floating footer's full-width backdrop */
+[data-app-shell-frame="true"] .pointer-events-none.absolute:has(> [data-thread-scroll-footer="true"]),
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"],
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] > .thread-composer-column,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] [data-thread-composer-backdrop="true"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dec-thread-footer-fade $ Clears decorative fills without collapsing the bottom spacer */
+[data-app-shell-frame="true"] .pointer-events-none.absolute:has(> [data-thread-scroll-footer="true"])::before,
+[data-app-shell-frame="true"] .pointer-events-none.absolute:has(> [data-thread-scroll-footer="true"])::after,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"]::before,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"]::after,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] > .thread-composer-column::before,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] > .thread-composer-column::after,
+[data-app-shell-frame="true"] [data-thread-composer-backdrop="true"]::before,
+[data-app-shell-frame="true"] [data-thread-composer-backdrop="true"]::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dec-code-frame $ Restores a single frosted glass surface to the new code block */
+[data-app-shell-frame="true"] [data-code-block="true"] {
+  --cgpt-code-fill: light-dark(rgba(255, 255, 255, 0.62), rgba(12, 12, 18, 0.46)) !important;
+  --cgpt-code-header-fill: light-dark(rgba(255, 255, 255, 0.78), rgba(24, 24, 30, 0.75)) !important;
+  background: var(--cgpt-code-fill) !important;
+  border: 1px solid var(--cgpt-border-strong) !important;
+  border-radius: var(--cgpt-radius-lg) !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+  backdrop-filter: blur(20px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+}
+/* @ Respect the independent code syntax theme rather than recoloring syntax tokens. */
+[data-app-shell-frame="true"] [data-code-block="true"][data-theme="dark"] {
+  color-scheme: dark !important;
+}
+[data-app-shell-frame="true"] [data-code-block="true"][data-theme="light"] {
+  color-scheme: light !important;
+}
+
+/* cgpt-dec-code-inner $ Removes nested opaque code backgrounds and redundant pre borders */
+[data-app-shell-frame="true"] [data-code-block="true"] > div:not([data-markdown-copy="exclude"]),
+[data-app-shell-frame="true"] [data-code-block="true"] > div:not([data-markdown-copy="exclude"]) > div,
+[data-app-shell-frame="true"] [data-code-block="true"] > div:not([data-markdown-copy="exclude"]) > div > div,
+[data-app-shell-frame="true"] [data-code-block="true"] .chatgpt-code-scrollport,
+[data-app-shell-frame="true"] [data-code-block="true"] pre,
+[data-app-shell-frame="true"] [data-code-block="true"] pre code {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-code-block="true"] pre {
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+}
+
+/* cgpt-dec-code-header $ Keeps the sticky language toolbar translucent and readable */
+[data-app-shell-frame="true"] [data-code-block="true"] > [data-markdown-copy="exclude"]:has([data-code-block-controls="true"]) {
+  background: var(--cgpt-code-header-fill) !important;
+  border-bottom: 1px solid var(--cgpt-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(115%) !important;
+}
+[data-app-shell-frame="true"] [data-code-block="true"] [data-code-block-controls="true"] {
+  background: transparent !important;
+}
+
+/* cgpt-dec-code-controls $ Unifies copy and word-wrap controls without changing their behavior */
+[data-app-shell-frame="true"] [data-code-block="true"] [data-code-block-controls="true"] button {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-app-shell-frame="true"] [data-code-block="true"] [data-code-block-controls="true"] button:not(:disabled):is(:hover, :focus-visible, [aria-pressed="true"], [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border) !important;
+}
+
+/* cgpt-dec-code-fallback $ Maintains code contrast on browsers without glass blur */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-app-shell-frame="true"] [data-code-block="true"] {
+    background: var(--cgpt-glass-menu) !important;
+  }
+}
+/* @ December 12, 2026 - revision 3: Dots messaging UI.
+   Scoped to pages containing a Dot composer or messages; no account IDs or hashed classes. */
+
+/* cgpt-dots-palette $ Shares theme-aware glass colors with the Dots messaging layout */
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"]) {
+  --cgpt-dot-incoming: light-dark(rgba(255, 255, 255, 0.65), rgba(26, 30, 39, 0.72)) !important;
+  --cgpt-dot-outgoing: light-dark(rgba(205, 239, 250, 0.85), rgba(16, 65, 82, 0.83)) !important;
+  --cgpt-dot-outgoing-text: light-dark(#123345, #e8f8ff) !important;
+  --cgpt-dot-card: light-dark(rgba(255, 255, 255, 0.76), rgba(25, 30, 39, 0.82)) !important;
+  --cgpt-dot-accent: light-dark(rgba(8, 112, 149, 0.27), rgba(103, 210, 248, 0.24)) !important;
+  --cgpt-dot-composer: light-dark(rgba(255, 255, 255, 0.66), rgba(24, 28, 38, 0.58)) !important;
+}
+
+/* cgpt-dots-local-palette $ Replaces the embedded messaging palette without clearing menu or status colors */
+[data-app-shell-frame="true"]
+  [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"])
+  :is([style*="--color-background-primary:"]:has(.messaging-root), .messaging-root[style*="--color-background-primary:"]) {
+  --color-background-primary: var(--cgpt-glass-menu) !important;
+  --color-background-secondary: var(--cgpt-dot-card) !important;
+  --color-background-tertiary: var(--cgpt-glass-panel-strong) !important;
+  --color-text-primary: var(--cgpt-glass-text-primary) !important;
+  --color-text-secondary: var(--cgpt-glass-text-secondary) !important;
+  --color-text-tertiary: var(--cgpt-glass-text-muted) !important;
+  --color-border-primary: var(--cgpt-border-strong) !important;
+  --color-border-secondary: var(--cgpt-border) !important;
+  --orbit-reaction-underlay: var(--cgpt-dot-card) !important;
+}
+
+/* cgpt-dots-shell $ Exposes the wallpaper through embedded messaging containers */
+[data-app-shell-frame="true"]
+  [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"])
+  :is(
+    .messaging-root.messaging-embedded,
+    .messaging-root > .workspace,
+    .messaging-root .thread-pane,
+    .messaging-root .messages-scroll,
+    .messaging-root .message-list,
+    [style*="--color-background-primary:"]:has(.messaging-root)
+  ) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dots-footer $ Clears footer and reply-chain backdrops without altering their geometry */
+[data-app-shell-frame="true"]
+  .messaging-root:has([data-dot-composer])
+  :is(.conversation-footer, .reply-chain-host, .reply-chain-container, .composer-wrap, [data-role="composer"], [data-dot-composer]) {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-app-shell-frame="true"] .messaging-root:has([data-dot-composer]) :is(.conversation-footer, .reply-chain-host, .reply-chain-container, .composer-wrap)::before,
+[data-app-shell-frame="true"] .messaging-root:has([data-dot-composer]) :is(.conversation-footer, .reply-chain-host, .reply-chain-container, .composer-wrap)::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dots-header-fade $ Clears only the decorative Orbit profile header gradient */
+[data-app-shell-frame="true"]
+  [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"])
+  div.pointer-events-none.text-surface[style*="position-anchor:"][class*="--app-shell-content-fade"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dots-profile $ Adds glass to the profile nameplate and call controls */
+[data-app-shell-frame="true"] [class~="group/orbit-profile"]:has([data-orbit-profile-trigger="true"]) span.bg-surface.shadow-hairline,
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer]) [aria-label="Dot controls"][data-control-group] {
+  background: var(--cgpt-dot-card) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--cgpt-border),
+    var(--cgpt-shadow-soft) !important;
+  backdrop-filter: blur(18px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(115%) !important;
+}
+
+/* cgpt-dots-messages $ Uses one glass fill per bubble; preserves grouped bubble geometry */
+[data-app-shell-frame="true"] .messaging-root [data-dot-message="true"] .message-bubble-surface {
+  background: var(--cgpt-dot-incoming) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"]) .messaging-root .message-row.self .message-bubble-surface {
+  background: var(--cgpt-dot-outgoing) !important;
+  color: var(--cgpt-dot-outgoing-text) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-dot-accent) !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"]) .messaging-root .message-bubble-surface > .message-bubble {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+/* @ A plain nested presentation is not a bubble: let its request card supply the fill. */
+[data-app-shell-frame="true"] .messaging-root [data-dot-message="true"] .message-surface:has([data-dot-request-card="true"]):not(.message-bubble-surface) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dots-requests $ Gives interactive requests a single readable panel and preserves button states */
+[data-app-shell-frame="true"] [data-dot-request-card="true"] {
+  background: var(--cgpt-dot-card) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"] [data-dot-request-card="true"] [data-dot-request-action="true"] {
+  background: var(--cgpt-glass-weak) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"] [data-dot-request-action="true"]:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: var(--cgpt-hover) !important;
+}
+
+/* cgpt-dots-reactions $ Keeps emoji reactions and timestamps readable */
+[data-app-shell-frame="true"] [data-dot-message="true"] .message-reaction {
+  background: var(--cgpt-dot-card) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"] [data-dot-message="true"] .message-reaction:not(:disabled):is(:hover, :focus-visible) {
+  background: var(--cgpt-glass-panel-strong) !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer]) .messaging-root .timestamp-divider {
+  color: var(--cgpt-glass-text-secondary) !important;
+}
+
+/* cgpt-dots-composer $ Styles the separate Dot composer rather than the chat form */
+[data-app-shell-frame="true"] [data-dot-composer] [data-composer-surface-variant] {
+  background: var(--cgpt-dot-composer) !important;
+  border: 1px solid var(--cgpt-border-strong) !important;
+  border-radius: var(--cgpt-radius-lg) !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+  backdrop-filter: blur(24px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(115%) !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] [data-composer-surface-variant]:focus-within {
+  border-color: var(--cgpt-dot-accent) !important;
+}
+[data-app-shell-frame="true"]
+  [data-dot-composer]
+  :is([data-composer-body], [data-composer-input], [data-composer-input-layout], [data-composer-footer-responsive], [data-composer-leading-controls], [data-composer-trailing-controls]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] [data-composer-markdown][contenteditable="true"] {
+  background: transparent !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  caret-color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] [data-composer-markdown] [data-placeholder]::before {
+  color: var(--cgpt-glass-text-muted) !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] button:is([data-composer-navigation-target="add-context"], [aria-label="Dictate"]) {
+  background: var(--cgpt-glass-weak) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  border-color: var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"]
+  [data-dot-composer]
+  button:is([data-composer-navigation-target="add-context"], [aria-label="Dictate"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] .composer-attachment-surface {
+  background-color: var(--cgpt-dot-card) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+/* @ Send, disabled state, voice, scroll, drag/drop and reply layout remain native. */
+
+/* cgpt-dots-fallback $ Preserves contrast if backdrop filters are unavailable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-app-shell-frame="true"] [data-dot-composer] [data-composer-surface-variant] {
+    background: var(--cgpt-glass-menu) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-app-shell-frame="true"] [data-dot-composer] [data-composer-surface-variant] {
+    transition-duration: 0.001ms !important;
+  }
+}
+/* @ December 12, 2026 - revision 4: Dots composer backdrop */
+/* cgpt-dots-composer-fade-wrapper $ Clears the absolute decorative fade behind the input */
+[data-app-shell-frame="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute:has(> [aria-hidden="true"].pointer-events-none.from-surface),
+[data-app-shell-frame="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute:has(> [aria-hidden="true"].pointer-events-none.from-surface)::before,
+[data-app-shell-frame="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute:has(> [aria-hidden="true"].pointer-events-none.from-surface)::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dots-composer-fade-layer $ Hides only the noninteractive gradient, including its pseudo-elements */
+[data-app-shell-frame="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute > [aria-hidden="true"].pointer-events-none.absolute.from-surface {
+  display: none !important;
+}
+
+/* cgpt-dots-composer-footer-surfaces $ Clears remaining structural footer fills without touching input or controls */
+[data-app-shell-frame="true"] .conversation-footer:has([data-dot-composer]),
+[data-app-shell-frame="true"] .conversation-footer:has([data-dot-composer]) :is(.reply-chain-host, .reply-chain-container, .composer-wrap, [data-role="composer"], [data-dot-composer]),
+[data-app-shell-frame="true"] .conversation-footer:has([data-dot-composer]) :is([data-role="composer"], [data-dot-composer])::before,
+[data-app-shell-frame="true"] .conversation-footer:has([data-dot-composer]) :is([data-role="composer"], [data-dot-composer])::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dots-avatar-surface $ Clears the character preview wrapper and matches the embedded frame color scheme */
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] [class~="group/orbit-profile"] .reply-chain-room-avatar,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] [class~="group/orbit-profile"] .reply-chain-dot,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .reply-chain-room-avatar iframe[title="Character preview"],
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .reply-chain-dot .pointer-events-none.absolute:has(iframe[title="Character preview"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .reply-chain-room-avatar iframe[title="Character preview"] {
+  color-scheme: inherit !important;
+}
+
+/* cgpt-dots-bottom-surface $ Clears residual viewport and footer fills without changing the composer layout */
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer),
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) .messages-scroll > [aria-hidden="true"].pointer-events-none.shrink-0,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .conversation-footer:has([data-dot-composer]) .reply-chain-container > div,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute:has(> [aria-hidden="true"].from-surface) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer)::before,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer)::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dots-scrollbar-track $ Keeps the scrollbar thumb visible over a transparent track */
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] main[data-app-shell-main-surface]:has([data-dot-composer]),
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer) {
+  scrollbar-color: light-dark(rgba(15, 23, 42, 0.35), rgba(255, 255, 255, 0.28)) transparent !important;
 }
