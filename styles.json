@@ -440,6 +440,11 @@
       "99designs-no footer": "footer, div.site-footer {\n  display: none !important;\n}",
       "99designs-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}"
     },
+    "aakash.ac.in.css": {
+      "aakash-transparency": "html, body, div.footer_outerContainer__OEN9u, nav.header_l1Nav__KA3me {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "aakash-no footer": "footer, footer.footer_footer__A_3o8 {\n  display: none !important;\n}",
+      "aakash-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}"
+    },
     "access.mymind.com.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section, mymind-search-bar, .editor, .space-options {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "card": "mymind-card .body {\n  background-color: transparent !important;\n}\nmymind-card {\n  box-shadow:\n    rgba(0, 0, 0, 0.05) 0px -36px 30px 0px inset,\n    rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset,\n    rgba(0, 0, 0, 0.06) 0px 2px 1px,\n    rgba(0, 0, 0, 0.09) 0px 4px 2px,\n    rgba(0, 0, 0, 0.09) 0px 8px 4px,\n    rgba(0, 0, 0, 0.09) 0px 16px 8px,\n    rgba(0, 0, 0, 0.09) 0px 32px 16px;\n  background-color: light-dark(#fffc, #0005) !important;\n  border-radius: 0.25em !important;\n}",
@@ -785,6 +790,11 @@
       "overlay fixes": "[role=\"menu\"] .css-175oi2r, [role=\"dialog\"] .css-175oi2r {\n  background-color: var(--backgroundLight) !important;\n}",
       "hover right sidebar": ".r-kemksi > div:nth-child(3) {\n  opacity: 0 !important;\n  transition: all 0.3s ease-in-out !important;\n  &:hover {\n    opacity: 1 !important;\n  }\n}",
       "hover nav": "nav {\n  opacity: 0 !important;\n  transition: all 0.3s ease-in-out !important;\n  &:hover {\n    opacity: 1 !important;\n  }\n}"
+    },
+    "bugs.mojang.com.css": {
+      "mojira-transparency": "html, body, div#root, header.MuiPaper-root, div.MuiPaper-root.MuiPaper-rounded {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "mojira-no footer": "footer, footer.tos-footer {\n  display: none !important;\n}",
+      "mojira-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}"
     },
     "bundesliga.com.css": {
       "bundesliga-transparency": "html, body, nav, header, .tile__match, .tile__epg, .teaser, dfl-editorial-teaser, .partnerbar, .row {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
@@ -1365,8 +1375,9 @@
       "no thanks": "[data-testid=\"cta:upgrade-plan\"] {\n  display: none !important;\n}"
     },
     "dropbox.com.css": {
-      "transparency": "html, body, .dig-Theme-vis2023--bright, .dig-Theme-vis2023--dark, ._sidebar-background_1cajl_17, ._sc-comment-stream-editor_12v0k_171 ._sc-comment-editor-focus-container_12v0k_199, ._crop-details-light_12mja_8, ._toolbar-holder_4tpnk_4, ._upscale-light_160y1_10, ._adjust-light_1ah3m_36, ._filter-row_7x6z1_20, .folder-history-event-header.folder-history-event-header--right-rail, ._sidebar_x74gj_1 {\n  --dig-color__background__subtle: transparent !important;\n  --dig-color__background__base: transparent !important;\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\n.dig-Mode--dark, .dig-Theme--dark {\n  --color__standard__background: transparent !important;\n}\n.dig-5lbgm3o_22-1-0, .dig-5lbgm3o_22-2-1, .copy-link-mini-modal__overlay {\n  background-color: var(--dig-color__background__raised) !important;\n}\n._titleBarWrapper_10wwt_31 {\n  --dig-color__background__raised: transparent !important;\n}",
-      "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}"
+      "dropbox-transparency": "html, body, div._banner_570wc_9, nav.dwg-nav, div.dwg-nav__content, section.cf-hero, div.cf-amb__poster, span.cf-amb__blob, div.cf-amb__glow, div.cf-amb__grain {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "dropbox-no footer": "footer, div.dwg-footer-plank {\n  display: none !important;\n}",
+      "dropbox-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}"
     },
     "duck.ai.css": {
       "ddg-transparency": "html, body, .desktop-homepage_root__Ikj1_, .site-wrapper, .metabar:not(.is-stuck), .tileview--grid .metabar--fixed::before, #zci-images, .zci-wrap, #zci-videos, main, main > div, main > section {\n  background-color: transparent !important;\n}",
@@ -1916,6 +1927,11 @@
       "kbn-transparency": "html, body, nav, header, footer, section, main, .container, .wrapper, .content, .sidebar, .menu, .navbar, [class*=\"docusaurus\"], [class*=\"theme-doc\"], [class*=\"navbar\"], .theme-doc-sidebar-container, .theme-doc-sidebar-menu, .theme-doc-markdown, .main-wrapper {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "kbn-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
       "kbn-no footer": "footer, .footer, .footer__bottom {\n  display: none !important;\n}"
+    },
+    "kartable.fr.css": {
+      "kartable-transparency": "html, body, main.page--landing, header.landing-header, section.landing-section, nav.level-navigation-picker__list, nav.landing-links__sub-menu {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "kartable-no footer": "footer, section.pre-footer {\n  display: none !important;\n}",
+      "kartable-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}"
     },
     "katex.org.css": {
       "transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar, header, #header, .header, app, #app, .app, .app-root, #pass-sidebar, #main, main, .main, #content, section, #__next, #navigation-wrapper, #global-navbar, .head.notfixed, body[data-theme=\"dark\"], body[data-theme=\"light\"], body.dark_mode, body.light_mode {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
@@ -2759,6 +2775,16 @@
       "reverso-no footer": "footer {\n  display: none !important;\n}",
       "reverso-no thanks": "app-ab-double-banner, app-premium-banner, app-features-promotion {\n  display: none !important;\n}",
       "reverso-card transparency": ".translation-box-wrapper {\n  background-color: transparent !important;\n  border: 1px solid gray;\n}"
+    },
+    "revid.ai.css": {
+      "revid-transparency": "html, body, main.bg-almostblack, div.relative.min-h-screen, section#viral-intelligence, div.relative.w-full.rounded-3xl {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "revid-no footer": "footer, footer.make-dark {\n  display: none !important;\n}",
+      "revid-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}"
+    },
+    "roadmap.sh.css": {
+      "roadmap-transparency": "html, body, main, aside, div.flex.grow.flex-col, main.bg-linear-to-b, div.bg-slate-900 {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "roadmap-no footer": "footer, div.cky-footer-wrapper {\n  display: none !important;\n}",
+      "roadmap-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}"
     },
     "roblox.com.css": {
       "roblox-transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar header, #header, .header, app, #app, .app, .alert, .content, .left-nav {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\n.bg-surface-300 {\n  background: linear-gradient(90deg, color-mix(var(--color-surface-300), transparent 40%), color-mix(var(--color-surface-300), transparent 75%)) !important;\n}",
