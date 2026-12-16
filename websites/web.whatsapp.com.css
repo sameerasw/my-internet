@@ -74,16 +74,20 @@ body,
 }
 
 .app-wrapper-web {
-  &:has(>div:last-child>div>div>div>div>[data-menu-content], #expressions-panel-container>span>div, >span:nth-child(3)>div) {
-    #side, #main [data-testid="conversation-panel-messages"], #main>span:nth-child(2), [data-testid="drawer-left"], [data-testid="status-player-media"] {
+  &:has(> div:last-child > div > div > div > div > [data-menu-content], #expressions-panel-container > span > div, > span:nth-child(3) > div) {
+    #side,
+    #main [data-testid="conversation-panel-messages"],
+    #main > span:nth-child(2),
+    [data-testid="drawer-left"],
+    [data-testid="status-player-media"] {
       filter: blur(20px) !important;
     }
   }
-  
-  &:has(>span:nth-child(3)>div, >span:nth-child(4)>div) {
+
+  &:has(> span:nth-child(3) > div, > span:nth-child(4) > div) {
     [data-testid="wa-web-main-screen"] {
       filter: blur(20px) !important;
-    } 
+    }
   }
 }
 
@@ -144,15 +148,15 @@ body,
 }
 
 .app-wrapper-web {
-  &:has([data-testid="drawer-left"]>div>span>div) {
-    [data-testid="wa-web-main-screen"]>div>div:nth-child(4) {
+  &:has([data-testid="drawer-left"] > div > span > div) {
+    [data-testid="wa-web-main-screen"] > div > div:nth-child(4) {
       opacity: 0 !important;
       pointer-events: none !important;
     }
   }
-  
+
   @media screen and (max-width: 1300px) {
-    &:has([data-testid="drawer-right"]>span>div) {
+    &:has([data-testid="drawer-right"] > span > div) {
       #main {
         opacity: 0 !important;
         pointer-events: none !important;
