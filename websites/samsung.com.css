@@ -1,0 +1,36 @@
+/* samsung-transparency */
+html,
+body,
+header,
+main,
+section.bg-white,
+section.bg-light-gray,
+.text-editor.bg-white,
+.text-editor.bg-light-gray,
+.nv00-gnb-v5,
+.nv00-gnb-v5__header,
+.nv19-pd-category-main,
+.pd21-top__header,
+.pd21-sort__contents,
+.pd21-filter,
+.hd08-hero-kv-home__inner {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.5s ease-in-out,
+    background 0.5s ease-in-out,
+    border 0.5s ease-in-out,
+    box-shadow 0.5s ease-in-out !important;
+}
+
+/* darkreader */
+:root {
+  --darkreader-background-ffffff: transparent !important;
+}
+
+/* samsung-no footer */
+footer {
+  display: none !important;
+}
