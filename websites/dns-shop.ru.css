@@ -1,0 +1,23 @@
+/* dns-transparency */
+html,
+body,
+div.header-top,
+nav#header-search.header-bottom,
+div.presearch__wrapper {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* dns-no footer */
+footer.base-footer,
+div#base-footer {
+  display: none !important;
+}
+
+/* dns-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
