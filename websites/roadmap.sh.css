@@ -1,0 +1,25 @@
+/* roadmap-transparency */
+html,
+body,
+main,
+aside,
+div.flex.grow.flex-col,
+main.bg-linear-to-b,
+div.bg-slate-900 {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* roadmap-no footer */
+footer,
+div.cky-footer-wrapper {
+  display: none !important;
+}
+
+/* roadmap-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
