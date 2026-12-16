@@ -1,0 +1,29 @@
+/* venice-transparency */
+html,
+body,
+header,
+main,
+section[class~="bg-midnight-blue"],
+div.pointer-events-none.fixed.left-0.top-0,
+div.pointer-events-none.absolute.inset-x-0.bottom-0,
+div[class~="from-midnight-blue"][class~="to-transparent"] {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.5s ease-in-out,
+    background 0.5s ease-in-out,
+    border 0.5s ease-in-out,
+    box-shadow 0.5s ease-in-out !important;
+}
+
+/* venice-no footer */
+footer {
+  display: none !important;
+}
+
+/* venice-no background image $ Hides the lake picture behind the page */
+div.pointer-events-none.fixed.left-0.top-0 {
+  display: none !important;
+}
