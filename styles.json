@@ -1823,6 +1823,9 @@
       "deal-nav bar hover": "header {\n  opacity: 0 !important;\n}\nheader:hover {\n  opacity: 1 !important;\n}",
       "deal-no footer": "footer {\n  display: none !important;\n}"
     },
+    "it-connect.fr.css": {
+      "transparency": "html, body, #page, #cm-content, #cm-masthead, .cm-top-bar, .breadcrumb-itc, #toc_container, .aioseo-author-bio-compact, .bloc-partage {\n  background: transparent !important;\n  box-shadow: none !important;\n}\n:root {\n  --zen-itconnect-text: #000 !important;\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --zen-itconnect-text: #fff !important;\n  }\n}\nbody, .cm-top-bar, .cm-top-bar a, #cm-content .cm-entry-title, #cm-content .cm-entry-title a, #cm-content .cm-entry-meta, #cm-content .cm-entry-meta a, #cm-content .cm-entry-content, #cm-content .cm-entry-summary, #cm-content .cm-entry-summary :is(p, li, h1, h2, h3, h4, h5, h6, strong, b, em, blockquote), #cm-content .cm-entry-content :is(p, li, h1, h2, h3, h4, h5, h6, strong, b, em, blockquote), .breadcrumb-itc, .breadcrumb-itc a, #toc_container, #toc_container a {\n  color: var(--zen-itconnect-text) !important;\n}"
+    },
     "ithome.com.css": {
       "ithome-transparency": "html, body, nav, header, #top:not(.su), .titleBar, .banner, .contentwrapper, .newslist li {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "ithome-no footer": "footer {\n  display: none !important;\n}"
