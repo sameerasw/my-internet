@@ -32,10 +32,25 @@
   --cgpt-shadow: 0 16px 42px rgba(0, 0, 0, 0.19), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
   --cgpt-shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.14) !important;
 }
+/* @ Preserve any wallpaper background-image supplied on the document. */
 html,
 html.light,
 html.dark,
-body,
+body {
+  background-color: transparent !important;
+}
+html.light,
+html[data-theme="light"],
+body.light,
+body[data-theme="light"] {
+  color-scheme: light !important;
+}
+html.dark,
+html[data-theme="dark"],
+body.dark,
+body[data-theme="dark"] {
+  color-scheme: dark !important;
+}
 #main,
 main,
 #thread,
@@ -51,7 +66,7 @@ main,
 [data-app-shell-workspace-row="true"],
 [data-app-shell-page-surface="false"],
 [data-app-shell-frame="true"] main,
-[data-app-shell-frame="true"] header,
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"],
 [data-app-shell-frame="true"] [class*="Workspace-"],
 [data-app-shell-frame="true"] [class*="MainContentSurface-"],
 [data-app-shell-frame="true"] [class*="MainContentClip-"],
@@ -420,8 +435,8 @@ form[data-type="unified-composer"] [data-composer-surface="true"] {
   background:
     linear-gradient(to bottom, light-dark(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)), light-dark(rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.1))), var(--cgpt-glass-panel-strong) !important;
   background-color: var(--cgpt-glass-panel-strong) !important;
-  backdrop-filter: blur(100px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(100px) saturate(120%) !important;
+  backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(var(--cgpt-blur-strong)) saturate(120%) !important;
   border: 1px solid light-dark(rgba(15, 23, 42, 0.13), rgba(255, 255, 255, 0.16)) !important;
   border-radius: 28px !important;
   box-shadow:
@@ -431,7 +446,7 @@ form[data-type="unified-composer"] [data-composer-surface="true"] {
 }
 /* cgpt-composer-editable $ Keeps composer text areas transparent */
 .wcDTda_prosemirror-parent,
-.vertical-scroll-fade-mask {
+form[data-type="unified-composer"] .vertical-scroll-fade-mask {
   -webkit-mask-image: none !important;
   mask-image: none !important;
 }
@@ -697,7 +712,6 @@ button[aria-label*="Copy code"]:hover,
   -webkit-backdrop-filter: blur(24px) saturate(118%) !important;
   border-left: 1px solid var(--cgpt-border) !important;
   box-shadow: -14px 0 42px rgba(0, 0, 0, 0.1) !important;
-  will-change: backdrop-filter !important;
 }
 /* cgpt-flyout-content $ Removes opaque nested flyout surfaces */
 [data-testid="stage-thread-flyout"] > div,
@@ -1251,7 +1265,519 @@ button.flex.h-6.w-6.items-center.justify-center.rounded-full.border.border-token
   }
 }
 /* cgpt-hide-disclaimer $ Hides the "I know ChatGPT can make mistakes" hint */
-[data-testid="thread-disclaimer"],
-[data-app-shell-frame="true"] .thread-scroll-container .z-20.mt-auto.grid [data-markdown-copy="exclude"] {
+[data-testid="thread-disclaimer"] {
   display: none !important;
+}
+
+/* cgpt-dec-shell $ Clears December app-shell wrappers, not all bg-surface elements */
+[data-app-shell-frame="true"] > [data-app-shell-workspace-row="true"],
+[data-app-shell-frame="true"] > [data-app-shell-workspace-row="true"] > aside.app-shell-left-panel,
+[data-app-shell-frame="true"] aside.app-shell-left-panel > .max-w-full,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"],
+[data-app-shell-frame="true"] main[data-app-shell-main-surface],
+[data-app-shell-frame="true"] [data-app-shell-main-pane="true"],
+[data-app-shell-frame="true"] [data-app-shell-main-pane="true"] > div,
+[data-app-shell-frame="true"] [data-app-shell-main-pane="true"] [data-app-shell-focus-area="main"],
+[data-app-shell-frame="true"] [data-app-shell-main-pane="true"] [role="main"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dec-sidebar $ Supports the new navigation root, scroll container and rail */
+[data-app-shell-frame="true"] #app-shell-sidebar > .absolute.inset-0.bg-surface,
+[data-app-shell-frame="true"] #app-shell-sidebar [data-sidebar-navigation-root="true"],
+[data-app-shell-frame="true"] #app-shell-sidebar [data-sidebar-primary-navigation="true"],
+[data-app-shell-frame="true"] #app-shell-sidebar [data-app-action-sidebar-scroll],
+[data-app-shell-frame="true"] #app-shell-sidebar nav[data-app-navigation-rail="true"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dec-sidebar-active $ Distinguishes selected rows without changing layout */
+#app-shell-sidebar .sidebar-item:is([aria-current="page"], [aria-current="true"], [data-selected]:not([data-selected="false"])),
+#app-shell-sidebar .sidebar-item[data-state="open"] {
+  background: var(--cgpt-active) !important;
+}
+#app-shell-sidebar .sidebar-item:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: var(--cgpt-hover) !important;
+}
+#app-shell-sidebar [data-app-action-sidebar-section-toggle]:hover {
+  background: var(--cgpt-hover) !important;
+}
+
+/* cgpt-dec-header $ Clears the new titlebar tint and its purely decorative fade */
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"],
+[data-app-shell-frame="true"] [data-app-shell-page-header="true"],
+[data-app-shell-frame="true"] [data-app-shell-header-toolbar="true"],
+[data-app-shell-frame="true"] [data-app-shell-fade="true"],
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"] .bg-surface:has(> button[aria-label="Show sidebar"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dec-header-controls $ Glass treatment for actual sidebar and toolbar controls */
+[data-app-shell-frame="true"] button[data-app-shell-sidebar-trigger="true"],
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"] button[data-variant="ghost"],
+[data-app-shell-frame="true"] #app-shell-sidebar button[aria-label="Usage"] {
+  background: var(--cgpt-glass-weak) !important;
+  backdrop-filter: blur(var(--cgpt-blur)) saturate(118%) !important;
+  -webkit-backdrop-filter: blur(var(--cgpt-blur)) saturate(118%) !important;
+  border-color: var(--cgpt-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+[data-app-shell-frame="true"] button[data-app-shell-sidebar-trigger="true"]:is(:hover, :focus-visible),
+[data-app-shell-frame="true"] [data-app-shell-titlebar="true"] button[data-variant="ghost"]:is(:hover, :focus-visible, [data-state="open"]),
+[data-app-shell-frame="true"] #app-shell-sidebar button[aria-label="Usage"]:is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border-strong) !important;
+}
+
+/* cgpt-dec-home $ Clears the mobile sticky composer wrapper and home layout */
+[data-app-shell-frame="true"] [class~="group/home-composer-layout"],
+[data-app-shell-frame="true"] [class~="group/home-composer-layout"] div:has(> [data-streamed-home-composer]),
+[data-app-shell-frame="true"] [data-streamed-home-composer],
+[data-app-shell-frame="true"] [data-home-feed-composer="true"],
+[data-app-shell-frame="true"] [data-home-below-composer],
+[data-app-shell-frame="true"] form[data-chatgpt-composer] {
+  background: transparent !important;
+}
+
+/* cgpt-dec-composer $ One glass surface for new home and thread composers */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-surface-variant] {
+  background: light-dark(rgba(255, 255, 255, 0.66), rgba(24, 28, 38, 0.58)) !important;
+  backdrop-filter: blur(24px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(115%) !important;
+  border: 1px solid var(--cgpt-border-strong) !important;
+  border-radius: var(--cgpt-radius-lg) !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-surface-variant]:focus-within {
+  border-color: var(--cgpt-think-blue-border) !important;
+}
+
+/* cgpt-dec-composer-inner $ Clears structural layers; preserves attachment cards and primary buttons */
+[data-app-shell-frame="true"]
+  form[data-chatgpt-composer]
+  :is(
+    [data-composer-body],
+    [data-composer-input],
+    [data-composer-input-layout],
+    [data-composer-footer-responsive],
+    [data-composer-leading-controls],
+    [data-composer-trailing-controls],
+    [data-composer-model-picker]
+  ),
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [class~="composer-layout-surface-background"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-markdown][contenteditable="true"] {
+  background: transparent !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  caret-color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-markdown] [data-placeholder]::before {
+  color: var(--cgpt-glass-text-muted) !important;
+}
+
+/* cgpt-dec-composer-controls $ Styles stable action attributes rather than hashed CSS classes */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button:is([data-composer-navigation-target="add-context"], [data-dictation-button="idle"], [aria-label="Expand"]) {
+  background: var(--cgpt-glass-weak) !important;
+  border-color: var(--cgpt-border) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"]
+  form[data-chatgpt-composer]
+  button:is([data-composer-navigation-target="add-context"], [data-dictation-button="idle"], [aria-label="Expand"]):not(:disabled):is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border-strong) !important;
+}
+
+/* cgpt-dec-reasoning $ New reasoning picker replaces the older Think toggle */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target="reasoning"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target="reasoning"]:is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border) !important;
+}
+/* @ Only High is confirmed in the capture; other efforts keep native styling. */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target="reasoning"][data-selected-reasoning-effort="high"] {
+  color: var(--cgpt-think-blue) !important;
+  background: var(--cgpt-think-blue-soft) !important;
+  border-color: var(--cgpt-think-blue-border) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target="reasoning"][data-selected-reasoning-effort="high"]:is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-think-blue-hover) !important;
+}
+
+/* cgpt-dec-attachments $ Keeps pasted-text and other attachment cards distinct */
+[data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-attachments] .composer-attachment-surface {
+  background: var(--cgpt-glass-panel) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"] form[data-chatgpt-composer] button[type="submit"]:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* cgpt-dec-fallback $ Keep the surface readable where blur is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-surface-variant] {
+    background: var(--cgpt-glass-menu) !important;
+  }
+  [data-app-shell-frame="true"] [data-app-shell-titlebar="true"] button[data-variant="ghost"] {
+    background: var(--cgpt-glass-panel-strong) !important;
+  }
+}
+/* cgpt-dec-accessibility $ Keep keyboard focus and respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-app-shell-frame="true"] form[data-chatgpt-composer] [data-composer-surface-variant],
+  [data-app-shell-frame="true"] form[data-chatgpt-composer] button[data-composer-navigation-target],
+  [data-app-shell-frame="true"] button[data-app-shell-sidebar-trigger="true"] {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
+/* @ December 12, 2026 - revision 2: conversation code blocks and footer */
+/* cgpt-dec-thread-footer-outer $ Clears the new floating footer's full-width backdrop */
+[data-app-shell-frame="true"] .pointer-events-none.absolute:has(> [data-thread-scroll-footer="true"]),
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"],
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] > .thread-composer-column,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] [data-thread-composer-backdrop="true"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dec-thread-footer-fade $ Clears decorative fills without collapsing the bottom spacer */
+[data-app-shell-frame="true"] .pointer-events-none.absolute:has(> [data-thread-scroll-footer="true"])::before,
+[data-app-shell-frame="true"] .pointer-events-none.absolute:has(> [data-thread-scroll-footer="true"])::after,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"]::before,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"]::after,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] > .thread-composer-column::before,
+[data-app-shell-frame="true"] [data-thread-scroll-footer="true"] > .thread-composer-column::after,
+[data-app-shell-frame="true"] [data-thread-composer-backdrop="true"]::before,
+[data-app-shell-frame="true"] [data-thread-composer-backdrop="true"]::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dec-code-frame $ Restores a single frosted glass surface to the new code block */
+[data-app-shell-frame="true"] [data-code-block="true"] {
+  --cgpt-code-fill: light-dark(rgba(255, 255, 255, 0.62), rgba(12, 12, 18, 0.46)) !important;
+  --cgpt-code-header-fill: light-dark(rgba(255, 255, 255, 0.78), rgba(24, 24, 30, 0.75)) !important;
+  background: var(--cgpt-code-fill) !important;
+  border: 1px solid var(--cgpt-border-strong) !important;
+  border-radius: var(--cgpt-radius-lg) !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+  backdrop-filter: blur(20px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+}
+/* @ Respect the independent code syntax theme rather than recoloring syntax tokens. */
+[data-app-shell-frame="true"] [data-code-block="true"][data-theme="dark"] {
+  color-scheme: dark !important;
+}
+[data-app-shell-frame="true"] [data-code-block="true"][data-theme="light"] {
+  color-scheme: light !important;
+}
+
+/* cgpt-dec-code-inner $ Removes nested opaque code backgrounds and redundant pre borders */
+[data-app-shell-frame="true"] [data-code-block="true"] > div:not([data-markdown-copy="exclude"]),
+[data-app-shell-frame="true"] [data-code-block="true"] > div:not([data-markdown-copy="exclude"]) > div,
+[data-app-shell-frame="true"] [data-code-block="true"] > div:not([data-markdown-copy="exclude"]) > div > div,
+[data-app-shell-frame="true"] [data-code-block="true"] .chatgpt-code-scrollport,
+[data-app-shell-frame="true"] [data-code-block="true"] pre,
+[data-app-shell-frame="true"] [data-code-block="true"] pre code {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-code-block="true"] pre {
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+}
+
+/* cgpt-dec-code-header $ Keeps the sticky language toolbar translucent and readable */
+[data-app-shell-frame="true"] [data-code-block="true"] > [data-markdown-copy="exclude"]:has([data-code-block-controls="true"]) {
+  background: var(--cgpt-code-header-fill) !important;
+  border-bottom: 1px solid var(--cgpt-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(115%) !important;
+}
+[data-app-shell-frame="true"] [data-code-block="true"] [data-code-block-controls="true"] {
+  background: transparent !important;
+}
+
+/* cgpt-dec-code-controls $ Unifies copy and word-wrap controls without changing their behavior */
+[data-app-shell-frame="true"] [data-code-block="true"] [data-code-block-controls="true"] button {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-app-shell-frame="true"] [data-code-block="true"] [data-code-block-controls="true"] button:not(:disabled):is(:hover, :focus-visible, [aria-pressed="true"], [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+  border-color: var(--cgpt-border) !important;
+}
+
+/* cgpt-dec-code-fallback $ Maintains code contrast on browsers without glass blur */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-app-shell-frame="true"] [data-code-block="true"] {
+    background: var(--cgpt-glass-menu) !important;
+  }
+}
+/* @ December 12, 2026 - revision 3: Dots messaging UI.
+   Scoped to pages containing a Dot composer or messages; no account IDs or hashed classes. */
+
+/* cgpt-dots-palette $ Shares theme-aware glass colors with the Dots messaging layout */
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"]) {
+  --cgpt-dot-incoming: light-dark(rgba(255, 255, 255, 0.65), rgba(26, 30, 39, 0.72)) !important;
+  --cgpt-dot-outgoing: light-dark(rgba(205, 239, 250, 0.85), rgba(16, 65, 82, 0.83)) !important;
+  --cgpt-dot-outgoing-text: light-dark(#123345, #e8f8ff) !important;
+  --cgpt-dot-card: light-dark(rgba(255, 255, 255, 0.76), rgba(25, 30, 39, 0.82)) !important;
+  --cgpt-dot-accent: light-dark(rgba(8, 112, 149, 0.27), rgba(103, 210, 248, 0.24)) !important;
+  --cgpt-dot-composer: light-dark(rgba(255, 255, 255, 0.66), rgba(24, 28, 38, 0.58)) !important;
+}
+
+/* cgpt-dots-local-palette $ Replaces the embedded messaging palette without clearing menu or status colors */
+[data-app-shell-frame="true"]
+  [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"])
+  :is([style*="--color-background-primary:"]:has(.messaging-root), .messaging-root[style*="--color-background-primary:"]) {
+  --color-background-primary: var(--cgpt-glass-menu) !important;
+  --color-background-secondary: var(--cgpt-dot-card) !important;
+  --color-background-tertiary: var(--cgpt-glass-panel-strong) !important;
+  --color-text-primary: var(--cgpt-glass-text-primary) !important;
+  --color-text-secondary: var(--cgpt-glass-text-secondary) !important;
+  --color-text-tertiary: var(--cgpt-glass-text-muted) !important;
+  --color-border-primary: var(--cgpt-border-strong) !important;
+  --color-border-secondary: var(--cgpt-border) !important;
+  --orbit-reaction-underlay: var(--cgpt-dot-card) !important;
+}
+
+/* cgpt-dots-shell $ Exposes the wallpaper through embedded messaging containers */
+[data-app-shell-frame="true"]
+  [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"])
+  :is(
+    .messaging-root.messaging-embedded,
+    .messaging-root > .workspace,
+    .messaging-root .thread-pane,
+    .messaging-root .messages-scroll,
+    .messaging-root .message-list,
+    [style*="--color-background-primary:"]:has(.messaging-root)
+  ) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dots-footer $ Clears footer and reply-chain backdrops without altering their geometry */
+[data-app-shell-frame="true"]
+  .messaging-root:has([data-dot-composer])
+  :is(.conversation-footer, .reply-chain-host, .reply-chain-container, .composer-wrap, [data-role="composer"], [data-dot-composer]) {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-app-shell-frame="true"] .messaging-root:has([data-dot-composer]) :is(.conversation-footer, .reply-chain-host, .reply-chain-container, .composer-wrap)::before,
+[data-app-shell-frame="true"] .messaging-root:has([data-dot-composer]) :is(.conversation-footer, .reply-chain-host, .reply-chain-container, .composer-wrap)::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dots-header-fade $ Clears only the decorative Orbit profile header gradient */
+[data-app-shell-frame="true"]
+  [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"])
+  div.pointer-events-none.text-surface[style*="position-anchor:"][class*="--app-shell-content-fade"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dots-profile $ Adds glass to the profile nameplate and call controls */
+[data-app-shell-frame="true"] [class~="group/orbit-profile"]:has([data-orbit-profile-trigger="true"]) span.bg-surface.shadow-hairline,
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer]) [aria-label="Dot controls"][data-control-group] {
+  background: var(--cgpt-dot-card) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--cgpt-border),
+    var(--cgpt-shadow-soft) !important;
+  backdrop-filter: blur(18px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(115%) !important;
+}
+
+/* cgpt-dots-messages $ Uses one glass fill per bubble; preserves grouped bubble geometry */
+[data-app-shell-frame="true"] .messaging-root [data-dot-message="true"] .message-bubble-surface {
+  background: var(--cgpt-dot-incoming) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"]) .messaging-root .message-row.self .message-bubble-surface {
+  background: var(--cgpt-dot-outgoing) !important;
+  color: var(--cgpt-dot-outgoing-text) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-dot-accent) !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer], [data-dot-message="true"]) .messaging-root .message-bubble-surface > .message-bubble {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+/* @ A plain nested presentation is not a bubble: let its request card supply the fill. */
+[data-app-shell-frame="true"] .messaging-root [data-dot-message="true"] .message-surface:has([data-dot-request-card="true"]):not(.message-bubble-surface) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dots-requests $ Gives interactive requests a single readable panel and preserves button states */
+[data-app-shell-frame="true"] [data-dot-request-card="true"] {
+  background: var(--cgpt-dot-card) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"] [data-dot-request-card="true"] [data-dot-request-action="true"] {
+  background: var(--cgpt-glass-weak) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"] [data-dot-request-action="true"]:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: var(--cgpt-hover) !important;
+}
+
+/* cgpt-dots-reactions $ Keeps emoji reactions and timestamps readable */
+[data-app-shell-frame="true"] [data-dot-message="true"] .message-reaction {
+  background: var(--cgpt-dot-card) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"] [data-dot-message="true"] .message-reaction:not(:disabled):is(:hover, :focus-visible) {
+  background: var(--cgpt-glass-panel-strong) !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page]:has([data-dot-composer]) .messaging-root .timestamp-divider {
+  color: var(--cgpt-glass-text-secondary) !important;
+}
+
+/* cgpt-dots-composer $ Styles the separate Dot composer rather than the chat form */
+[data-app-shell-frame="true"] [data-dot-composer] [data-composer-surface-variant] {
+  background: var(--cgpt-dot-composer) !important;
+  border: 1px solid var(--cgpt-border-strong) !important;
+  border-radius: var(--cgpt-radius-lg) !important;
+  box-shadow: var(--cgpt-shadow-soft) !important;
+  backdrop-filter: blur(24px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(115%) !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] [data-composer-surface-variant]:focus-within {
+  border-color: var(--cgpt-dot-accent) !important;
+}
+[data-app-shell-frame="true"]
+  [data-dot-composer]
+  :is([data-composer-body], [data-composer-input], [data-composer-input-layout], [data-composer-footer-responsive], [data-composer-leading-controls], [data-composer-trailing-controls]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] [data-composer-markdown][contenteditable="true"] {
+  background: transparent !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  caret-color: var(--cgpt-glass-text-primary) !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] [data-composer-markdown] [data-placeholder]::before {
+  color: var(--cgpt-glass-text-muted) !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] button:is([data-composer-navigation-target="add-context"], [aria-label="Dictate"]) {
+  background: var(--cgpt-glass-weak) !important;
+  color: var(--cgpt-glass-text-primary) !important;
+  border-color: var(--cgpt-border) !important;
+}
+[data-app-shell-frame="true"]
+  [data-dot-composer]
+  button:is([data-composer-navigation-target="add-context"], [aria-label="Dictate"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--cgpt-hover) !important;
+}
+[data-app-shell-frame="true"] [data-dot-composer] .composer-attachment-surface {
+  background-color: var(--cgpt-dot-card) !important;
+  box-shadow: inset 0 0 0 1px var(--cgpt-border) !important;
+}
+/* @ Send, disabled state, voice, scroll, drag/drop and reply layout remain native. */
+
+/* cgpt-dots-fallback $ Preserves contrast if backdrop filters are unavailable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-app-shell-frame="true"] [data-dot-composer] [data-composer-surface-variant] {
+    background: var(--cgpt-glass-menu) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-app-shell-frame="true"] [data-dot-composer] [data-composer-surface-variant] {
+    transition-duration: 0.001ms !important;
+  }
+}
+/* @ December 12, 2026 - revision 4: Dots composer backdrop */
+/* cgpt-dots-composer-fade-wrapper $ Clears the absolute decorative fade behind the input */
+[data-app-shell-frame="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute:has(> [aria-hidden="true"].pointer-events-none.from-surface),
+[data-app-shell-frame="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute:has(> [aria-hidden="true"].pointer-events-none.from-surface)::before,
+[data-app-shell-frame="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute:has(> [aria-hidden="true"].pointer-events-none.from-surface)::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dots-composer-fade-layer $ Hides only the noninteractive gradient, including its pseudo-elements */
+[data-app-shell-frame="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute > [aria-hidden="true"].pointer-events-none.absolute.from-surface {
+  display: none !important;
+}
+
+/* cgpt-dots-composer-footer-surfaces $ Clears remaining structural footer fills without touching input or controls */
+[data-app-shell-frame="true"] .conversation-footer:has([data-dot-composer]),
+[data-app-shell-frame="true"] .conversation-footer:has([data-dot-composer]) :is(.reply-chain-host, .reply-chain-container, .composer-wrap, [data-role="composer"], [data-dot-composer]),
+[data-app-shell-frame="true"] .conversation-footer:has([data-dot-composer]) :is([data-role="composer"], [data-dot-composer])::before,
+[data-app-shell-frame="true"] .conversation-footer:has([data-dot-composer]) :is([data-role="composer"], [data-dot-composer])::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* cgpt-dots-avatar-surface $ Clears the character preview wrapper and matches the embedded frame color scheme */
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] [class~="group/orbit-profile"] .reply-chain-room-avatar,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] [class~="group/orbit-profile"] .reply-chain-dot,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .reply-chain-room-avatar iframe[title="Character preview"],
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .reply-chain-dot .pointer-events-none.absolute:has(iframe[title="Character preview"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .reply-chain-room-avatar iframe[title="Character preview"] {
+  color-scheme: inherit !important;
+}
+
+/* cgpt-dots-bottom-surface $ Clears residual viewport and footer fills without changing the composer layout */
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer),
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) .messages-scroll > [aria-hidden="true"].pointer-events-none.shrink-0,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .conversation-footer:has([data-dot-composer]) .reply-chain-container > div,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .conversation-footer [data-dot-composer] > .pointer-events-none.absolute:has(> [aria-hidden="true"].from-surface) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer)::before,
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer)::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* cgpt-dots-scrollbar-track $ Keeps the scrollbar thumb visible over a transparent track */
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] main[data-app-shell-main-surface]:has([data-dot-composer]),
+[data-app-shell-frame="true"] [data-app-shell-active-page="true"] .messaging-root:has([data-dot-composer]) :is(.thread-pane, .conversation-viewport, .messages-scroll, .conversation-footer) {
+  scrollbar-color: light-dark(rgba(15, 23, 42, 0.35), rgba(255, 255, 255, 0.28)) transparent !important;
 }
