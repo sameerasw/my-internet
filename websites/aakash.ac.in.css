@@ -1,0 +1,22 @@
+/* aakash-transparency */
+html,
+body,
+div.footer_outerContainer__OEN9u,
+nav.header_l1Nav__KA3me {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* aakash-no footer */
+footer,
+footer.footer_footer__A_3o8 {
+  display: none !important;
+}
+
+/* aakash-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
