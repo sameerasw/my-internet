@@ -1,0 +1,23 @@
+/* douban-transparency */
+html,
+body,
+#anony-nav-banner,
+#anony-reg-new,
+div.bd.doulist-note {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* douban-no footer */
+#footer,
+footer {
+  display: none !important;
+}
+
+/* douban-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
