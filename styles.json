@@ -394,6 +394,9 @@
       "google-full overlay fix": "#liveresults-sports-immersive__match-fullpage {\n  background-color: var(--EpFNW) !important;\n}\n#searchform.minidiv div.RNNXgb, .Al1iSe > div > div, [jscontroller=\"Dvn7fe\"]:has([data-bkt=\"searchbox\"]) .aajZCb {\n  background-color: var(--uv-styles-color-footer, var(--EpFNW)) !important;\n}\n.kuydt:not(.ecGr2) {\n  background-color: var(--EpFNW) !important;\n  border-radius: 1em 0 0 1em;\n}\n#liveresults-sports-immersive__match-fullpage .nGzje, [data-hveid=\"CAEQAQ\"], #liveresults-sports-immersive__league-fullpage > div:nth-child(2) > div:nth-child(1) {\n  background-color: var(--uv-styles-color-footer, var(--EpFNW)) !important;\n  border-radius: 2em !important;\n}",
       "google-glass input": "div.RNNXgb {\n  box-shadow:\n    rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset,\n    rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset,\n    rgba(0, 0, 0, 0.06) 0px 2px 1px,\n    rgba(0, 0, 0, 0.09) 0px 4px 2px,\n    rgba(0, 0, 0, 0.09) 0px 8px 4px,\n    rgba(0, 0, 0, 0.09) 0px 16px 8px,\n    rgba(0, 0, 0, 0.09) 0px 32px 16px;\n  background-color: transparent !important;\n  transition: background-color 0.5s ease-in-out !important;\n}"
     },
+    "-kisskh.ovh.css": {
+      "kisskh-transparency": "html, body, header, main, mat-sidenav-container, mat-sidenav-content {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\nmat-toolbar.sidenav {\n  background: rgba(0, 0, 0, 0.35) !important;\n  backdrop-filter: blur(16px) !important;\n}\nmat-card {\n  background: rgba(0, 0, 0, 0.35) !important;\n}"
+    },
     "-market.yandex.ru.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section, [data-zone-name=\"product-page\"] > div, [data-baobab-name=\"header\"] > div, #\\/content\\/header\\/header, [data-baobab-name=\"header\"] > div > div {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
@@ -430,6 +433,10 @@
     "3asq.org.css": {
       "transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar, header, #header, .header, header::before, app, #app, footer, .sidebar-wrap, section, .main, #__next, .sidebar-wrapper, .sidebar-footer-wrapper, .sidebar-footer-container::before, #root, .min-h-screen.bg-white, .app, .AppContainer, .app-root, #wrapper, body[data-theme=\"dark\"], body[data-theme=\"light\"], #pass-sidebar, .side-bar, #main, .sidebar, .global-content__content, main, .header-top, #content, #cu-identity, section, .l-root, #__next, .landing-hero, #navigation-wrapper, #global-navbar, .layout__content-wrapper, .head.notfixed, .main-container, #app > div, .btm-nav > a, .oc-content--main, body.dark_mode, body.light_mode, text-div > textarea, body.text-ui-light .body-wrap, .body-wrap, body.text-ui-light .widget.background > .c-widget-wrap, header > div, header > div > div, .profile-manga {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "no footer": "footer, mfe-footer-pharos-footer, .footer, #footer {\n  display: none !important;\n}"
+    },
+    "3blue1brown.com.css": {
+      "3blue1brown-transparency": "html, body, header, main, main section {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\nheader.dark, main section.dark {\n  background: rgba(0, 0, 0, 0.35) !important;\n}",
+      "3blue1brown-no footer": "footer {\n  display: none !important;\n}"
     },
     "4get.meowww.cc.css": {
       "4get-transparency $ Transparent page background with subtle translucent surfaces": "html, body {\n  background: transparent !important;\n  background-color: transparent !important;\n}\n.searchbox, .thumb-wrap, .thumb-wrap .thumb, .web .type, .web .info-table, .web .wiki-head tr:nth-child(odd), .about table tr:nth-child(odd), .instances tbody tr:nth-child(even), .code-inline {\n  background: rgba(128, 128, 128, 0.08) !important;\n}\n.web .info-table tr:nth-child(even), .code, .duration {\n  background: rgba(128, 128, 128, 0.14) !important;\n}\n.searchbox {\n  backdrop-filter: blur(12px) !important;\n}\n.nextpage:hover, .autocomplete .entry:hover, .autocomplete .entry:focus, .instances tbody tr:hover, .instances th:hover {\n  background: rgba(128, 128, 128, 0.2) !important;\n}\n.web .answer::after {\n  display: none !important;\n}\n.web .spoiler:not(:checked) + .answer {\n  mask-image: linear-gradient(to bottom, black calc(100% - 34px), transparent) !important;\n}",
@@ -470,6 +477,11 @@
       "za-Transparency": "body, .ztopbar, .navbar, .box, .box_info, .field_email, .field_mobile, .profile_mode, .basic_selectbox, #usecase_abt_geofencing, .option_grid, .mfa_option_deatils, .tfa_footer_warning, .add_new_account_container, .certification_info, .header_pp_expand, .zmdrawer__llvj0t, .zmbackdrop--dark__bxuhvd {\n  background-color: transparent !important;\n}\n.pp_expand_info {\n  background: none !important;\n}",
       "za-Glass Effect": ".box, .blue_tag, .organge_tag, .option_grid, .bgchange, .certification_info, .header_pp_expand, .zmdrawer__llvj0t {\n  background-color: hsla(0, 0%, 100%, 0.08) !important;\n}\n.box_info, .certification_info, .zmdrawer__llvj0t {\n  border-color: hsla(0, 0%, 100%, 0.08) !important;\n}",
       "za-Immersive Popup": ":root.donnotscroll {\n  #zcontiner,\n  .topbar_pp,\n  .zwZHamburger {\n    filter: blur(20px) !important;\n  }\n}\nbody.zmc-overflow-hidden__x4nlek {\n  #zcontiner {\n    filter: blur(20px) !important;\n  }\n}"
+    },
+    "accuweather.com.css": {
+      "accuweather-transparency": "html, body, header, main, .glacier-ad, .breadcrumbs, .neighbors-wrapper {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\n.header-outer {\n  background: rgba(0, 0, 0, 0.5) !important;\n}",
+      "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
+      "accuweather-no footer": ".base-footer {\n  display: none !important;\n}"
     },
     "aescripts.com.css": {
       "aescripts-transparency": "html, body, nav, header, .main, .main-container, #browse-main-categories, .top-header {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
@@ -1070,6 +1082,9 @@
       "convert-hidden": "footer, #content {\n  display: none !important;\n}",
       "convert-hover": "nav {\n  opacity: 0 !important;\n  transition: all 0.3s ease-in-out !important;\n  &:hover {\n    opacity: 1 !important;\n  }\n}"
     },
+    "cobalt.meowing.de.css": {
+      "cobalt-transparency": "html, body, header, main, #cobalt, #content, #sidebar {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}"
+    },
     "cobalt.tools.css": {
       "cobalt-transparency": "body, #cobalt, #sidebar, #content {\n  background-color: transparent !important;\n  background: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "cobalt-hidden": "#terms-note {\n  display: none !important;\n}",
@@ -1623,6 +1638,11 @@
       "transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar, header, #header, .header, header::before, app, article, #app, footer, #global-nav a, .sidebar-wrap, .infobox, section, .main, #sidebar, #__next, .sidebar-wrapper, .sidebar-footer-wrapper, .sidebar-footer-container::before, #root, .min-h-screen.bg-white, .app, .AppContainer, .app-root, #wrapper, body[data-theme=\"dark\"], body[data-theme=\"light\"], #pass-sidebar, .side-bar, #main, .sidebar, .global-content__content, main, .header-top, #content, #cu-identity, section, .l-root, #__next, .landing-hero, #navigation-wrapper, #global-navbar, .layout__content-wrapper, .head.notfixed, .main-container, #app > div, .btm-nav > a, .oc-content--main, body.dark_mode, body.light_mode, text-div > textarea {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
       "no footer": "footer, mfe-footer-pharos-footer, .footer, #footer {\n  display: none !important;\n}"
+    },
+    "gdz.ru.css": {
+      "gdz-transparency": "html, body, header, main {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\naside.sidebar {\n  background: rgba(0, 0, 0, 0.6) !important;\n}",
+      "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
+      "gdz-no footer": "footer {\n  display: none !important;\n}"
     },
     "geeksforgeeks.org.css": {
       "geeks-transparency": "html, body, topMainHeader, .mainContainerSubheader .containerSubheader, #secondarySubHeader, .leftIcon, .rightIcon, .index_homePageContainer__H8GJD, .HomePageSearchContainer_homePageSearchContainer__bNc8c, #topMainHeader, .header-main__wrapper, .header-main__slider, #hslider, #main, #home-page, html #home-page, body #home-page, .main_wrapper {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\n:root {\n  --header-bg-color: transparent !important;\n}\n.header-main__slider.removeSticky {\n  background-color: var(--summary-background-colour) !important;\n}",
@@ -2847,6 +2867,11 @@
     "sameerasw.com.css": {
       "sameerasw-transparency": "body, #background {\n  background-color: transparent !important;\n  background: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}"
     },
+    "samsung.com.css": {
+      "samsung-transparency": "html, body, header, main, section.bg-white, section.bg-light-gray, .text-editor.bg-white, .text-editor.bg-light-gray, .nv00-gnb-v5, .nv00-gnb-v5__header, .nv19-pd-category-main, .pd21-top__header, .pd21-sort__contents, .pd21-filter, .hd08-hero-kv-home__inner {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
+      "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
+      "samsung-no footer": "footer {\n  display: none !important;\n}"
+    },
     "scholar.google.com.css": {
       "gs-transparency": "html, body, #gs_hdr_drw_in, div, #gs_hdr, .gs_hdr {\n  background-color: transparent !important;\n}\n.gs_grn, a.gs_in_ib .gs_lbl, body {\n  color: #fff !important;\n}",
       "gs-search bar": "#gs_hdr_tsi {\n  border: 1px solid !important;\n  color: #fff !important;\n  background: transparent !important;\n}",
@@ -3317,6 +3342,11 @@
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
       "no footer": "footer, .footer-container {\n  display: none !important;\n}"
     },
+    "venice.ai.css": {
+      "venice-transparency": "html, body, header, main, section[class~=\"bg-midnight-blue\"], div.pointer-events-none.fixed.left-0.top-0, div.pointer-events-none.absolute.inset-x-0.bottom-0, div[class~=\"from-midnight-blue\"][class~=\"to-transparent\"] {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
+      "venice-no footer": "footer {\n  display: none !important;\n}",
+      "venice-no background image $ Hides the lake picture behind the page": "div.pointer-events-none.fixed.left-0.top-0 {\n  display: none !important;\n}"
+    },
     "vercel.com.css": {
       "vercel-transparency": ":root {\n  --geist-background: transparent !important;\n  --ds-background-200-value: transparent !important;\n}\nhtml, header, [data-testid=\"navbar/submenu\"], footer {\n  background-color: transparent !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "vercel-overlay fix": "[role=\"menu\"] {\n  background-color: var(--accents-2) !important;\n}"
@@ -3356,6 +3386,11 @@
     },
     "vlr.gg.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section, #wrapper, .wf-module-item, .wf-card.mod-dark::before, .wf-card, .wf-card::before {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}"
+    },
+    "vnexpress.net.css": {
+      "vnexpress-transparency": "html, body, header, main, section.top-header, section.banner-ads, section.page-detail, .container.detail-new, .topbar-sticky, .topbar-sticky > .container, #wrap-main-nav {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\n#wrap-main-nav, .topbar-sticky {\n  backdrop-filter: blur(16px) !important;\n}\n.extend-lead a::before, .tab-sub-tvol .wrap-button::before {\n  background: none !important;\n}",
+      "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
+      "vnexpress-no footer": "footer {\n  display: none !important;\n}"
     },
     "voz.vn.css": {
       "transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar, header, #header, .header, header::before, app, #app, footer, .sidebar-wrap, section, .main, #__next, .sidebar-wrapper, .sidebar-footer-wrapper, .sidebar-footer-container::before, #root, .min-h-screen.bg-white, .app, .AppContainer, .app-root, #wrapper, body[data-theme=\"dark\"], body[data-theme=\"light\"], #pass-sidebar, .side-bar, #main, .sidebar, .global-content__content, main, .header-top, #content, #cu-identity, section, .l-root, #__next, .landing-hero, #navigation-wrapper, #global-navbar, .layout__content-wrapper, .head.notfixed, .main-container, #app > div, .btm-nav > a, .oc-content--main, body.dark_mode, body.light_mode, text-div > textarea, .block-container > *, .block-container, #top {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\n.p-navSticky.p-navSticky--primary.is-sticky {\n  background-color: light-dark(#fff, #222) !important;\n}",
