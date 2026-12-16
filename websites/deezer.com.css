@@ -1,0 +1,19 @@
+/* deezer-transparency */
+html,
+body,
+header,
+main,
+section,
+.hero-section,
+.bg-primary,
+.tempo-section {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* deezer-no footer */
+footer {
+  display: none !important;
+}
