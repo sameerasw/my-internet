@@ -1,0 +1,24 @@
+/* ddg-transparency */
+:root,
+body {
+  --ds-surface-canvas: transparent !important;
+  --theme-col-bg-page: transparent !important;
+  --theme-bg-home: transparent !important;
+  --sds-color-background-01: transparent !important;
+}
+
+html,
+body,
+.site-wrapper,
+#header_wrapper,
+[class*="noaiHero"] {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.5s ease-in-out,
+    background 0.5s ease-in-out,
+    border 0.5s ease-in-out,
+    box-shadow 0.5s ease-in-out !important;
+}
