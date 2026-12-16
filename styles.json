@@ -3439,6 +3439,9 @@
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
       "no footer": "footer {\n  display: none !important;\n}"
     },
+    "zdnet.fr.css": {
+      "transparency": "body.cnzd__body:has(main#content.cnzd__main article), body.cnzd__body:has(main#content.cnzd__main article) .cnzd__lyt, main#content.cnzd__main:has(article) {\n  background: transparent !important;\n}\n:root {\n  --zen-zdnet-article-text: #000 !important;\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --zen-zdnet-article-text: #fff !important;\n  }\n}\nmain#content.cnzd__main article, main#content.cnzd__main article :is(h1, h2, h3, h4, h5, h6, p, li, strong, b, em, span, small, figcaption, blockquote, td, th) {\n  color: var(--zen-zdnet-article-text) !important;\n}"
+    },
     "zeppelin.social.css": {
       "transparency": "html.theme--dim, html.theme--dark, html.theme--light, .r-kemksi, .r-1d5kdc7, .r-1d5kdc7 > div:nth-child(1) > div:nth-child(1), [data-testid=\"homeScreenFeedTabs\"], div.css-175oi2r:has([data-testid=\"homeScreenFeedTabs\"]), div.css-175oi2r:has([href=\"/feeds\"]), [aria-label=\"View your feeds and explore more\"], [placeholder=\"Search\"] + div, .css-175oi2r.r-bnwqim.r-13qz1uu:has([placeholder=\"Search\"]), div:has(div > button[aria-label=\"Go back\"]), [aria-label=\"Compose reply\"], [role=\"tablist\"], [data-testid=\"profileView\"] div.css-175oi2r.r-12vffkv, #root > div > div > div > div > div, .r-12vffkv {\n  --background: transparent !important;\n  background-color: transparent !important;\n}\n[data-testid=\"homeScreenFeedTabs-selector\"] > div > div, [data-feed-context] > div > div, [data-testid=\"userBannerImage\"], [data-testid=\"userBannerImage\"] img {\n  border-radius: 1em !important;\n}",
       "no borders": "html.theme--dim, .r-kemksi, .r-1d5kdc7, .r-1d5kdc7 > div:nth-child(1) > div:nth-child(1), .css-175oi2r {\n  border: none !important;\n}",
