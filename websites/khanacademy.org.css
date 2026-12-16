@@ -1,0 +1,27 @@
+/* khanacademy-transparency */
+html,
+body,
+#outer-wrapper,
+#top-header-container,
+div._e296pg,
+div._1sonzisp,
+div._ff995vp,
+div[class*="wb-banner-root"],
+div[class*="wb-view-default"] {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* khanacademy-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
+
+/* khanacademy-no footer */
+#footer,
+footer {
+  display: none !important;
+}
