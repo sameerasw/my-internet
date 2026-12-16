@@ -1,0 +1,25 @@
+/* kartable-transparency */
+html,
+body,
+main.page--landing,
+header.landing-header,
+section.landing-section,
+nav.level-navigation-picker__list,
+nav.landing-links__sub-menu {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* kartable-no footer */
+footer,
+section.pre-footer {
+  display: none !important;
+}
+
+/* kartable-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
