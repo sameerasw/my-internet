@@ -1,0 +1,23 @@
+/* mojira-transparency */
+html,
+body,
+div#root,
+header.MuiPaper-root,
+div.MuiPaper-root.MuiPaper-rounded {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* mojira-no footer */
+footer,
+footer.tos-footer {
+  display: none !important;
+}
+
+/* mojira-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
