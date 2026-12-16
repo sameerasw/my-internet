@@ -2003,6 +2003,13 @@
       "lottielab-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}\n[role=\"menu\"] {\n  background-color: var(--darkreader-background-333333) !important;\n}",
       "lottielab-no footer": "footer {\n  display: none !important;\n}"
     },
+    "mac4ever.com.css": {
+      "transparency": "html, body.www, body.www #page, body.www #main, body.www .box > .container, body.www .box > a > footer, body.www .box a.footer, body.www .article > .content, body.www .article footer .author {\n  background: transparent !important;\n}",
+      "darkreader": "html {\n  --darkreader-background-ffffff: transparent !important;\n  --darkreader-background-202020: transparent !important;\n  --darkreader-background-2b2b2b: transparent !important;\n}",
+      "navigation $ Keep fixed navigation readable while content scrolls behind it.": "body.www #headerDesktop > .primary, body.www #headerMobile, body.www #footer {\n  background-color: rgb(0 114 174 / 94%) !important;\n}\nbody.www #headerDesktop > .secondary, body.www #navbarMobile, body.www #navigateMobile {\n  background-color: rgb(255 255 255 / 94%) !important;\n}\n@media (prefers-color-scheme: dark) {\n  body.www #headerDesktop > .primary,\n  body.www #headerMobile,\n  body.www #footer {\n    background-color: rgb(0 0 0 / 94%) !important;\n  }\n\n  body.www #headerDesktop > .secondary,\n  body.www #navbarMobile,\n  body.www #navigateMobile {\n    background-color: rgb(43 43 43 / 94%) !important;\n  }\n}",
+      "no sidebar $ Hide the right sidebar and let the main column use the available width.": "body.www #main > .grid-x > .columnRight {\n  display: none !important;\n}\nbody.www #main > .grid-x > .columnMain {\n  flex: 0 0 100% !important;\n  max-width: 100% !important;\n  width: 100% !important;\n}",
+      "no footer": "body.www #footer {\n  display: none !important;\n}"
+    },
     "macosicons.com.css": {
       "transparency": "html, body, nav, header, #header, .app-root, #pass-sidebar, #main, #content, section, #__next, #body, #searchBar {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\n.coral-card:not(:hover) {\n  background-color: transparent !important;\n}",
       "better header": "#header {\n  position: relative !important;\n}\n#searchBar.scrolled-shadow {\n  top: 0 !important;\n}",
