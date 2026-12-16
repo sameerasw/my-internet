@@ -1,0 +1,23 @@
+/* muse-transparency */
+html,
+body,
+main,
+div.bg-bg-primary,
+section.bg-bg-primary,
+div.hatch-route-header-bg {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* muse-no footer */
+footer {
+  display: none !important;
+}
+
+/* muse-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
