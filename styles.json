@@ -404,6 +404,9 @@
       "miruro-16/9 player": ".player {\n  aspect-ratio: 16/9 !important;\n}",
       "miruro-no footer": "footer {\n  display: none !important;\n}"
     },
+    "-monochrome.tf.css": {
+      "monochrome-transparency": "html, body, aside[class*=\"_sidebar_\"] {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}"
+    },
     "-newegg.com.css": {
       "transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar, header, #header, .header, app, #app, .app, .app-root, #pass-sidebar, #main, main, #content, .page-content-inner > div, section, #newHomePageContent::before, #__next, .dark-mode body, .light-mode body, #navigation-wrapper, #global-navbar, .head.notfixed, body[data-theme=\"dark\"], body[data-theme=\"light\"], body.dark_mode, body.light_mode {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "no footer": "footer {\n  display: none !important;\n}"
@@ -431,6 +434,11 @@
     "4get.meowww.cc.css": {
       "4get-transparency $ Transparent page background with subtle translucent surfaces": "html, body {\n  background: transparent !important;\n  background-color: transparent !important;\n}\n.searchbox, .thumb-wrap, .thumb-wrap .thumb, .web .type, .web .info-table, .web .wiki-head tr:nth-child(odd), .about table tr:nth-child(odd), .instances tbody tr:nth-child(even), .code-inline {\n  background: rgba(128, 128, 128, 0.08) !important;\n}\n.web .info-table tr:nth-child(even), .code, .duration {\n  background: rgba(128, 128, 128, 0.14) !important;\n}\n.searchbox {\n  backdrop-filter: blur(12px) !important;\n}\n.nextpage:hover, .autocomplete .entry:hover, .autocomplete .entry:focus, .instances tbody tr:hover, .instances th:hover {\n  background: rgba(128, 128, 128, 0.2) !important;\n}\n.web .answer::after {\n  display: none !important;\n}\n.web .spoiler:not(:checked) + .answer {\n  mask-image: linear-gradient(to bottom, black calc(100% - 34px), transparent) !important;\n}",
       "4get-blurred popups $ Frosted glass look for autocomplete, dropdowns and popups": ".autocomplete, .favicon-dropdown, .instances thead, .instances .popup {\n  background: rgba(40, 40, 40, 0.6) !important;\n  backdrop-filter: blur(16px) saturate(140%) !important;\n}\n#popup-status {\n  background: rgba(0, 0, 0, 0.4) !important;\n  backdrop-filter: blur(16px) !important;\n}"
+    },
+    "99designs.com.css": {
+      "99designs-transparency": "html, body, .oc-content--main, section.section, div.sticky-bar, div.menu {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "99designs-no footer": "footer, div.site-footer {\n  display: none !important;\n}",
+      "99designs-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}"
     },
     "access.mymind.com.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section, mymind-search-bar, .editor, .space-options {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
@@ -1012,6 +1020,11 @@
       "chrome-no footer": "footer {\n  display: none !important;\n}",
       "chrome-no thanks": "#c241 {\n  display: none !important;\n}"
     },
+    "chunkbase.com.css": {
+      "chunkbase-transparency": "html, body, #content, nav.nav {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "chunkbase-boxes readable": "div.box {\n  background-color: rgba(0, 0, 0, 0.5) !important;\n  backdrop-filter: blur(16px) !important;\n}",
+      "chunkbase-no footer": "footer#pagefooter {\n  display: none !important;\n}"
+    },
     "chzzk.naver.com.css": {
       "cz-transparent-background": "body {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
       "cz-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
@@ -1154,6 +1167,10 @@
       "overlay fixes": "[role=\"menu\"] .css-175oi2r, [role=\"dialog\"] .css-175oi2r {\n  background-color: var(--backgroundLight) !important;\n}",
       "hover right sidebar": ".r-kemksi > div:nth-child(3) {\n  opacity: 0 !important;\n  transition: all 0.3s ease-in-out !important;\n  &:hover {\n    opacity: 1 !important;\n  }\n}",
       "hover nav": "nav {\n  opacity: 0 !important;\n  transition: all 0.3s ease-in-out !important;\n  &:hover {\n    opacity: 1 !important;\n  }\n}"
+    },
+    "deezer.com.css": {
+      "deezer-transparency": "html, body, header, main, section, .hero-section, .bg-primary, .tempo-section {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "deezer-no footer": "footer {\n  display: none !important;\n}"
     },
     "demo.jellyfin.org.css": {
       "jellyfin-transparency": "html, body, nav, header, .backgroundContainer, .skinHeader, video, .videoPlayerContainer, .detailPageSecondaryContainer, .detailRibbon, .backdropImage, .paperList, .MuiPaper-root, .visualCardBox, .MuiBox-root, .MuiTableRow-root {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}"
@@ -1314,6 +1331,11 @@
     },
     "dodi-repacks.site.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section, header > div, #page > div {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}"
+    },
+    "douban.com.css": {
+      "douban-transparency": "html, body, #anony-nav-banner, #anony-reg-new, div.bd.doulist-note {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "douban-no footer": "#footer, footer {\n  display: none !important;\n}",
+      "douban-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}"
     },
     "doubao.com.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section, .panelWrapper-UzEi_e, .container-teUxvp {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
@@ -1915,6 +1937,11 @@
       "no footer": "footer {\n  display: none !important;\n}",
       "hover nav": "nav.EnwzInHrn0 {\n  opacity: 0 !important;\n  transition: all 0.3s ease-in-out !important;\n  &:hover {\n    opacity: 1 !important;\n  }\n}"
     },
+    "khanacademy.org.css": {
+      "khanacademy-transparency": "html, body, #outer-wrapper, #top-header-container, div._e296pg, div._1sonzisp, div._ff995vp, div[class*=\"wb-banner-root\"], div[class*=\"wb-view-default\"] {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "khanacademy-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}",
+      "khanacademy-no footer": "#footer, footer {\n  display: none !important;\n}"
+    },
     "kick.com.css": {
       "kick-transparency": ":root, .bg-surface-lower, .bg-black {\n  --tw-bg-opacity: 0 !important;\n  --background-color: transparent !important;\n}",
       "kick-nav shadow": "nav {\n  box-shadow: none !important;\n}",
@@ -2203,6 +2230,11 @@
       "transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar, header, #header, .header, header::before, app, #app, footer, .sidebar-wrap, section, .main, #__next, .sidebar-wrapper, .sidebar-footer-wrapper, .sidebar-footer-container::before, #root, .min-h-screen.bg-white, .app, .AppContainer, .app-root, #wrapper, body[data-theme=\"dark\"], body[data-theme=\"light\"], #pass-sidebar, .side-bar, #main, .sidebar, .global-content__content, main, .header-top, #content, #cu-identity, section, .l-root, #__next, .landing-hero, #navigation-wrapper, #global-navbar, .layout__content-wrapper, .head.notfixed, .main-container, #app > div, .btm-nav > a, .oc-content--main, body.dark_mode, body.light_mode, text-div > textarea, .index > div, body > div {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}"
     },
+    "muse.ai.css": {
+      "muse-transparency": "html, body, main, div.bg-bg-primary, section.bg-bg-primary, div.hatch-route-header-bg {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "muse-no footer": "footer {\n  display: none !important;\n}",
+      "muse-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}"
+    },
     "music.apple.com.css": {
       "applem-no borders": "@media (prefers-color-scheme: dark), @media (prefers-color-scheme: light) {\n  :root {\n    --labelDivider: none !important;\n    --playerDropShadow2: none !important;\n    --playerInnerShadow: none !important;\n  }\n}",
       "applem-transparency": "body, .navigation, amp-chrome-player::before {\n  background-color: transparent !important;\n}",
@@ -2317,6 +2349,9 @@
       "ninite-no footer & links": ".footer {\n  display: none !important;\n}\ndiv.col-sm-12 {\n  display: none !important;\n}",
       "ninite-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}"
     },
+    "noai.duckduckgo.com.css": {
+      "ddg-transparency": ":root, body {\n  --ds-surface-canvas: transparent !important;\n  --theme-col-bg-page: transparent !important;\n  --theme-bg-home: transparent !important;\n  --sds-color-background-01: transparent !important;\n}\nhtml, body, .site-wrapper, #header_wrapper, [class*=\"noaiHero\"] {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}"
+    },
     "noon.com.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
@@ -2380,6 +2415,11 @@
       "res night mode": ".res-nightmode {\n  &.entry.res-selected,\n  .res-nightmode .entry.res-selected .md-container {\n    background-color: transparent !important;\n  }\n  &.res-commentBoxes .comment .comment.thing,\n  &.res-commentBoxes .comment .comment .comment .comment.thing,\n  &.res-commentBoxes .comment .comment .comment .comment .comment .comment.thing,\n  &.res-commentBoxes .comment .comment .comment .comment .comment .comment .comment .comment.thing,\n  &.res-commentBoxes .comment .comment .comment .comment .comment .comment .comment .comment .comment .comment.thing {\n    background-color: transparent !important;\n  }\n  &.res-commentBoxes .comment.thing,\n  &.res-commentBoxes .comment .comment .comment.thing,\n  &.res-commentBoxes .comment .comment .comment .comment .comment.thing,\n  &.res-commentBoxes .comment .comment .comment .comment .comment .comment .comment.thing,\n  &.res-commentBoxes .comment .comment .comment .comment .comment .comment .comment .comment .comment.thing {\n    background-color: transparent !important;\n  }\n}",
       "no footer": ".footer-parent {\n  display: none !important;\n}",
       "no thanks": ".premium-banner-outer {\n  display: none !important;\n}"
+    },
+    "ollama.com.css": {
+      "ollama-transparency": "html, body, body > header, main, section.bg-white, .bg-white.absolute {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
+      "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
+      "ollama-no footer": "footer {\n  display: none !important;\n}"
     },
     "one.google.com.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
@@ -2454,6 +2494,10 @@
       "transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar, header, #header, .header, app, #app, .app, .app-root, #pass-sidebar, #main, main, #content, section, #__next, .main-wrapper > div, #navigation-wrapper, #global-navbar, .head.notfixed, .outer, body[data-theme=\"dark\"], body[data-theme=\"light\"], body.dark_mode, body.light_mode {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
       "no footer": "footer {\n  display: none !important;\n}"
+    },
+    "owlbear.rodeo.css": {
+      "owlbear-transparency": "html, body, header, div.MuiPaper-root {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "owlbear-no footer": "footer {\n  display: none !important;\n}"
     },
     "ozon.ru.css": {
       "transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar, header, #header, .header, app, #app, .app, .app-root, #pass-sidebar, #main, main, #content, section, #__next, #navigation-wrapper, [data-widget=\"seasonWidget\"], #global-navbar, [data-widget=\"separator\"], .head.notfixed, [data-widget=\"wallpaper\"], body[data-theme=\"dark\"], body[data-theme=\"light\"], body.dark_mode, body.light_mode {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
@@ -2562,6 +2606,11 @@
       "apple-no borders": "@media (prefers-color-scheme: dark), @media (prefers-color-scheme: light) {\n  :root {\n    --labelDivider: none !important;\n    --playerDropShadow2: none !important;\n    --playerInnerShadow: none !important;\n  }\n}",
       "apple-transparency": "body, .navigation, amp-chrome-player::before {\n  background-color: transparent !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "apple-no thanks": "[slot=\"native-cta\"] {\n  display: none !important;\n}"
+    },
+    "pomofocus.io.css": {
+      "pomofocus-transparency": "html, body {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}\n#target > div {\n  background: rgba(0, 0, 0, 0.35) !important;\n  transition: background 0.5s ease-in-out !important;\n}",
+      "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
+      "pomofocus-no footer": ".footer {\n  display: none !important;\n}"
     },
     "premiumatcheap.in.css": {
       "transparency": "html, body, nav, #nav, .nav, navbar, .navbar, #navbar, header, #header, .header, header::before, app, #app, footer, .sidebar-wrap, section, .main, #__next, .sidebar-wrapper, .sidebar-footer-wrapper, .sidebar-footer-container::before, #root, .min-h-screen.bg-white, .app, .AppContainer, .app-root, #wrapper, body[data-theme=\"dark\"], body[data-theme=\"light\"], #pass-sidebar, .side-bar, #main, .sidebar, .global-content__content, main, .header-top, #content, #cu-identity, section, .l-root, #__next, .landing-hero, #navigation-wrapper, #global-navbar, .layout__content-wrapper, .head.notfixed, .main-container, #app > div, .btm-nav > a, .oc-content--main, body.dark_mode, body.light_mode, text-div > textarea, .shoptimizer-archive > div, .shoptimizer-archive > div > div, #main > div > div, .header-widget-region, .cat-bar-wrap, .col-full-nav {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
@@ -2836,6 +2885,12 @@
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
       "no footer": "footer, [data-testid=\"DownloadShopAppBanner\"], [data-testid=\"footer\"] {\n  display: none !important;\n}"
     },
+    "signal.org.css": {
+      "signal-transparency": "html, body, section, .hero, .giving-banner, nav.navbar {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "signal-no footer": "footer {\n  display: none !important;\n}",
+      "signal-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}",
+      "signal-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}"
+    },
     "skknower.com.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section, #__next, [data-light] #sidebar, [data-dark] #sidebar, #discover_nav, #index_news, [data-dark] #chat_area, [data-light] #chat_area, .conbuttom, .menuBar {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
@@ -2985,6 +3040,14 @@
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
       "no footer": "footer {\n  display: none !important;\n}"
     },
+    "support.google.com.css": {
+      "google-support-transparency": "html, body, div.hcfe, header#hcfe-header, header#gb, article.article.page {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "google-support-no footer": "footer {\n  display: none !important;\n}",
+      "google-support-no bottom links": ".portal > section:last-child {\n  display: none !important;\n}",
+      "google-support-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}",
+      "google-support-no divider": "div.show-all-pad {\n  border: none !important;\n}",
+      "google-support-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}"
+    },
     "support.microsoft.com.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section, #__next, header > div, body.ltr.rsp.v3, .lower-content, .c-card:not(:hover), .banded-wrapper-reversed, .banded-wrapper {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
@@ -3065,6 +3128,10 @@
       "themoviedb-beautiful movie page": "body:not(:has(> .person_wrap)) {\n  section.inner_content div.header.large.first {\n    border-bottom: unset !important;\n    background-position: center !important;\n  }\n  section.inner_content div.custom_bg {\n    height: calc(100vh - 110px) !important;\n    background-image: unset !important;\n  }\n  section.inner_content.no_backdrop.poster div.custom_bg, /* @ default blurry gradient bg image */\n  section.inner_content.backdrop.poster div.custom_bg {\n    background-color: rgba(var(--trans-theme-secondary-bg), 0.6) !important;\n  }\n  section.inner_content div.header.first div.single_column {\n    max-width: unset !important;\n    margin-top: auto !important;\n    margin-bottom: auto !important;\n    padding-top: unset !important;\n    padding-bottom: unset !important;\n  }\n}",
       "themoviedb-remove ott under movie poster": ".ott_offer {\n  display: none !important;\n}\nsection.inner_content section.images > div.poster_wrapper.true div.poster, section.inner_content section.images > div.poster_wrapper.true div.zoom {\n  border-bottom-left-radius: var(--imageBorderRadius) !important;\n  border-bottom-right-radius: var(--imageBorderRadius) !important;\n}",
       "themoviedb-remove no license found warning": "#k-license-banner {\n  display: none !important;\n}"
+    },
+    "theodinproject.com.css": {
+      "theodinproject-transparency": "html, body, nav, div.w-full {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "theodinproject-no footer": "footer {\n  display: none !important;\n}"
     },
     "theonion.com.css": {
       "theonion-transparent": ":root {\n  --darkreader-background-ffffff: transparent !important;\n  --wp--preset--color--shade-2: transparent !important;\n}"
@@ -3283,6 +3350,9 @@
       "wakatime-no thanks": ".sidebar-upgrade-item, .upgrade-box, .mock-dashboard-img {\n  display: none !important;\n}",
       "wakatime-hover": ".menu-bottom {\n  opacity: 0 !important;\n  transition: all 0.3s ease-in-out !important;\n  &:hover {\n    opacity: 1 !important;\n  }\n}"
     },
+    "wallhaven.cc.css": {
+      "wallhaven-transparency": "html, body, #main, #header, .startpage-row {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}"
+    },
     "wallstreetoasis.com.css": {
       "transparency": ":root {\n  --color-page-bg: transparent !important;\n}\n#header.header-monkey-origin, .forum__dropdown, .forum__dropdown a, .box-content {\n  background-color: transparent !important;\n}\n.region-sidebar-right .block .box-content ul li {\n  border: none !important;\n}",
       "blurry header": "#header {\n  backdrop-filter: blur(20px) !important;\n}",
@@ -3381,6 +3451,11 @@
       "wsj-transparency": "html, body, nav, #nav, header, .app-root, #pass-sidebar, #main, #content, section, .css-66ce12-Box, .css-153ebha-Box, .css-1d2x55d {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "wsj-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
       "wsj-no footer": "footer {\n  display: none !important;\n}"
+    },
+    "www.intel.com.css": {
+      "intel-transparency": "html, body, div.cmp-container, div.cmp-animated-hero, div.cmp-animated-hero__cube-face, div.cmp-animated-hero__info-panel-protection {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}",
+      "intel-no footer": "footer, div.footer {\n  display: none !important;\n}",
+      "intel-no dividers": "hr, [role=\"separator\"] {\n  display: none !important;\n}"
     },
     "x.com.css": {
       "x-transparency": "html, body, [data-testid=\"primaryColumn\"], .r-kemksi:has([aria-live=\"polite\"]), [aria-label=\"Home timeline\"] .r-5zmot, [aria-label=\"Grok\"] .r-5zmot, article, div.r-1hycxz:nth-child(1), div.r-1ifxtd0:nth-child(1), div.r-kemksi:nth-child(4), div.r-kemksi:nth-child(5), [data-testid=\"cellInnerDiv\"] > div, [aria-label=\"Home timeline\"] > div > div > div > div > div > div, [aria-label=\"Section navigation\"] [role=\"tablist\"] > div, [aria-label=\"Section navigation\"] > div, [aria-label=\"Section navigation\"] > div > div > div > div, [aria-label=\"Section details\"] [role=\"tablist\"] > div, [aria-label=\"Section details\"] > div, [aria-label=\"Section details\"] > div > div > div > div, [data-testid=\"inline_reply_offscreen\"] > div, .css-175oi2r.r-kemksi.r-jumn1c.r-xd6kpl.r-gtdqiz.r-ipm5af.r-184en5c {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n}\n[data-testid=\"Dropdown\"], .css-175oi2r[role=\"dialog\"], div.r-ifefl9:nth-child(2) {\n  background-color: #fff !important;\n\n  @media (prefers-color-scheme: dark) {\n    background-color: #000 !important;\n  }\n}",
