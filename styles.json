@@ -1906,6 +1906,11 @@
       "kleinanzeigen-darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
       "kleinanzeigen-no footer": "footer {\n  display: none !important;\n}"
     },
+    "korben.info.css": {
+      "transparency": "html, body, #header, #main-content .h-entry > .article-content {\n  background: transparent !important;\n}",
+      "no promotions $ Hide sponsored sections, related articles, previous/next article links and header support buttons.": ".guardia-section.recent-articles-section, section.recent-articles-section:nth-of-type(2), .related-articles-section.recent-articles-section, .article-prev-next-older.article-prev-next-link, .article-prev-next-newer.article-prev-next-link, .flow-unit, .patreon-support-banner--eset.patreon-support-banner--sponsor.patreon-support-banner, .voxdrop-banner__inner--eset.voxdrop-banner__inner--sponsor.voxdrop-banner__inner, #header > .header-buttons > .cta-buttons {\n  display: none !important;\n}",
+      "no footer": "#footer.k-footer {\n  display: none !important;\n}"
+    },
     "ksp.co.il.css": {
       "transparency": "html, body, nav, header, .app-root, #pass-sidebar, #main, #content, section, #__next, .muirtl-qwy5ms > div, .row-0-3-431 > div {\n  background-color: transparent !important;\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  transition:\n    background-color 0.5s ease-in-out,\n    background 0.5s ease-in-out,\n    border 0.5s ease-in-out,\n    box-shadow 0.5s ease-in-out !important;\n}",
       "darkreader": ":root {\n  --darkreader-background-ffffff: transparent !important;\n}",
