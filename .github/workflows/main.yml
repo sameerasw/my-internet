@@ -5,36 +5,55 @@ on:
     types: [published]
   issues:
     types: [opened, closed]
-  pull_request:
-    types: [opened, closed]
+  pull_request_target:
+    types: [opened, closed, reopened]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
+      # pull_request_target has access to secrets, so never check out the PR head here
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - name: Gather and Clean Data
         id: info
         env:
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TOPIC_ID: ${{ secrets.TELEGRAM_TOPIC_ID }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_URL: ${{ github.event.issue.html_url }}
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-          RELEASE_BODY: ${{ github.event.release.body }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-          RELEASE_URL: ${{ github.event.release.html_url }}
+          PR_MERGED: ${{ github.event.pull_request.merged }}
+          PR_ADDITIONS: ${{ github.event.pull_request.additions }}
+          PR_DELETIONS: ${{ github.event.pull_request.deletions }}
+          EVENT_ACTION: ${{ github.event.action }}
+          EVENT_SENDER: ${{ github.event.sender.login }}
         run: |
-          CHAT_ID="${{ secrets.TELEGRAM_CHAT_ID }}"
-          TOPIC_ID="${{ secrets.TELEGRAM_TOPIC_ID }}"
           echo "final_chat_id=${CHAT_ID:- -1001653455300}" >> $GITHUB_OUTPUT
           echo "final_topic_id=${TOPIC_ID:-71370}" >> $GITHUB_OUTPUT
 
-          REPO="${{ github.repository }}"
-          EVENT="${{ github.event_name }}"
-          
+          esc() { printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' | tr -d '\r\n'; }
+          ISSUE_TITLE=$(esc "$ISSUE_TITLE")
+          PR_TITLE=$(esc "$PR_TITLE")
+          EVENT_SENDER=$(esc "$EVENT_SENDER")
+
+          REPO="$GITHUB_REPOSITORY"
+          EVENT="$GITHUB_EVENT_NAME"
+
           if [[ "$EVENT" == "release" || "$EVENT" == "workflow_dispatch" ]]; then
             if [[ "$EVENT" == "workflow_dispatch" ]]; then
-              DATA=$(curl -s https://api.github.com/repos/${{ github.repository }}/releases/latest)
+              DATA=$(curl -s https://api.github.com/repos/$REPO/releases/latest)
               RAW_BODY=$(echo "$DATA" | jq -r .body)
               TAG=$(echo "$DATA" | jq -r .tag_name)
               URL=$(echo "$DATA" | jq -r .html_url)
@@ -43,13 +62,9 @@ jobs:
               TAG="$RELEASE_TAG"
               URL="$RELEASE_URL"
             fi
-            
-            CLEAN_BODY=$(echo "$RAW_BODY" | \
-              sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' | \
-              sed 's/^\* / - /g' | \
-              sed 's/!\[.*\](.*)//g' | \
-              sed 's/^#* //g' | \
-              head -c 3000)
+
+            export RAW_BODY
+            CLEAN_BODY=$(python3 .github/scripts/clean_release_notes.py)
 
             {
               echo "full_message<<EOF"
@@ -62,22 +77,27 @@ jobs:
             } >> "$GITHUB_OUTPUT"
 
           elif [[ "$EVENT" == "issues" ]]; then
-            ACTION="${{ github.event.action }}"
+            ACTION="$EVENT_ACTION"
             STATUS=$([[ "$ACTION" == "opened" ]] && echo "🟢 NEW ISSUE" || echo "🔴 CLOSED ISSUE")
             {
               echo "full_message<<EOF"
               echo "<b>$STATUS: $REPO</b>"
-              echo "<a href='$ISSUE_URL'>Issue: $ISSUE_TITLE</a>"
+              echo "<a href='$ISSUE_URL'>Issue: $ISSUE_TITLE</a> by @$EVENT_SENDER"
               echo "EOF"
             } >> "$GITHUB_OUTPUT"
 
-          elif [[ "$EVENT" == "pull_request" ]]; then
-            ACTION="${{ github.event.action }}"
-            [[ "$ACTION" == "closed" && "${{ github.event.pull_request.merged }}" == "true" ]] && STATUS="💜 MERGED PR" || STATUS="🔵 PR $ACTION"
+          elif [[ "$EVENT" == "pull_request" || "$EVENT" == "pull_request_target" ]]; then
+            ACTION="$EVENT_ACTION"
+            [[ "$ACTION" == "closed" && "$PR_MERGED" == "true" ]] && STATUS="💜 MERGED PR" || STATUS="🔵 PR $ACTION"
+
+            ADDITIONS=$(printf "%'d" "${PR_ADDITIONS:-0}" 2>/dev/null || echo "${PR_ADDITIONS:-0}")
+            DELETIONS=$(printf "%'d" "${PR_DELETIONS:-0}" 2>/dev/null || echo "${PR_DELETIONS:-0}")
+
             {
               echo "full_message<<EOF"
               echo "<b>$STATUS: $REPO</b>"
-              echo "<a href='$PR_URL'>PR: $PR_TITLE</a>"
+              echo "<a href='$PR_URL'>PR: $PR_TITLE</a> by @$EVENT_SENDER"
+              echo "<code>(+$ADDITIONS -$DELETIONS)</code>"
               echo "EOF"
             } >> "$GITHUB_OUTPUT"
           fi
@@ -94,11 +114,11 @@ jobs:
             --arg thread_id "$TOPIC_ID" \
             --arg text "$TEXT" \
             '{
-              chat_id: $chat_id, 
-              message_thread_id: $thread_id, 
-              text: $text, 
+              chat_id: $chat_id,
+              message_thread_id: $thread_id,
+              text: $text,
               parse_mode: "HTML",
               disable_web_page_preview: false
             }' > payload.json
 
-          curl -X POST -H "Content-Type: application/json" -d @payload.json https://api.telegram.org/bot$BOT_TOKEN/sendMessage
+          curl --fail-with-body --retry 3 --retry-all-errors -X POST -H "Content-Type: application/json" -d @payload.json "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage"
