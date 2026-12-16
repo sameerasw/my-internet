@@ -1,0 +1,42 @@
+/* vnexpress-transparency */
+html,
+body,
+header,
+main,
+section.top-header,
+section.banner-ads,
+section.page-detail,
+.container.detail-new,
+.topbar-sticky,
+.topbar-sticky > .container,
+#wrap-main-nav {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.5s ease-in-out,
+    background 0.5s ease-in-out,
+    border 0.5s ease-in-out,
+    box-shadow 0.5s ease-in-out !important;
+}
+
+#wrap-main-nav,
+.topbar-sticky {
+  backdrop-filter: blur(16px) !important;
+}
+
+.extend-lead a::before,
+.tab-sub-tvol .wrap-button::before {
+  background: none !important;
+}
+
+/* darkreader */
+:root {
+  --darkreader-background-ffffff: transparent !important;
+}
+
+/* vnexpress-no footer */
+footer {
+  display: none !important;
+}
