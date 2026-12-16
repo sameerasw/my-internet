@@ -1,0 +1,23 @@
+/* 99designs-transparency */
+html,
+body,
+.oc-content--main,
+section.section,
+div.sticky-bar,
+div.menu {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 99designs-no footer */
+footer,
+div.site-footer {
+  display: none !important;
+}
+
+/* 99designs-darkreader */
+:root {
+  --darkreader-background-ffffff: transparent !important;
+}
