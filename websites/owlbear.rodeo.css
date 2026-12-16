@@ -1,0 +1,15 @@
+/* owlbear-transparency */
+html,
+body,
+header,
+div.MuiPaper-root {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* owlbear-no footer */
+footer {
+  display: none !important;
+}
