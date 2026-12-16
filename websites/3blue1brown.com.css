@@ -1,0 +1,26 @@
+/* 3blue1brown-transparency */
+html,
+body,
+header,
+main,
+main section {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.5s ease-in-out,
+    background 0.5s ease-in-out,
+    border 0.5s ease-in-out,
+    box-shadow 0.5s ease-in-out !important;
+}
+
+header.dark,
+main section.dark {
+  background: rgba(0, 0, 0, 0.35) !important;
+}
+
+/* 3blue1brown-no footer */
+footer {
+  display: none !important;
+}
