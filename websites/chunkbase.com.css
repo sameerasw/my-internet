@@ -1,0 +1,21 @@
+/* chunkbase-transparency */
+html,
+body,
+#content,
+nav.nav {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* chunkbase-boxes readable */
+div.box {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* chunkbase-no footer */
+footer#pagefooter {
+  display: none !important;
+}
