@@ -1,0 +1,24 @@
+/* revid-transparency */
+html,
+body,
+main.bg-almostblack,
+div.relative.min-h-screen,
+section#viral-intelligence,
+div.relative.w-full.rounded-3xl {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* revid-no footer */
+footer,
+footer.make-dark {
+  display: none !important;
+}
+
+/* revid-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
