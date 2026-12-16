@@ -1,0 +1,24 @@
+/* intel-transparency */
+html,
+body,
+div.cmp-container,
+div.cmp-animated-hero,
+div.cmp-animated-hero__cube-face,
+div.cmp-animated-hero__info-panel-protection {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* intel-no footer */
+footer,
+div.footer {
+  display: none !important;
+}
+
+/* intel-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
