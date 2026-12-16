@@ -1,0 +1,38 @@
+/* google-support-transparency */
+html,
+body,
+div.hcfe,
+header#hcfe-header,
+header#gb,
+article.article.page {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* google-support-no footer */
+footer {
+  display: none !important;
+}
+
+/* google-support-no bottom links */
+.portal > section:last-child {
+  display: none !important;
+}
+
+/* google-support-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
+
+/* google-support-no divider */
+div.show-all-pad {
+  border: none !important;
+}
+
+/* google-support-darkreader */
+:root {
+  --darkreader-background-ffffff: transparent !important;
+}
