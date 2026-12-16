@@ -1,0 +1,28 @@
+/* signal-transparency */
+html,
+body,
+section,
+.hero,
+.giving-banner,
+nav.navbar {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* signal-no footer */
+footer {
+  display: none !important;
+}
+
+/* signal-no dividers */
+hr,
+[role="separator"] {
+  display: none !important;
+}
+
+/* signal-darkreader */
+:root {
+  --darkreader-background-ffffff: transparent !important;
+}
