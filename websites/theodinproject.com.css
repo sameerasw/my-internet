@@ -1,0 +1,15 @@
+/* theodinproject-transparency */
+html,
+body,
+nav,
+div.w-full {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* theodinproject-no footer */
+footer {
+  display: none !important;
+}
