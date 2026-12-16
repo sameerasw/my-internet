@@ -15,6 +15,9 @@ on:
 jobs:
   format-and-update:
     runs-on: ubuntu-latest
+    env:
+      # The token is read-only for forks, so their PRs can only be validated. main gets formatted after merge.
+      IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
 
     steps:
       - name: Checkout repository (pull request)
@@ -45,6 +48,7 @@ jobs:
         with:
           prettier_options: '--write .'
           commit_message: "gh-actions: format code"
+          no_commit: ${{ env.IS_FORK }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Reinstall dependencies after Prettier
@@ -57,6 +61,7 @@ jobs:
         run: jq empty styles.json
 
       - name: Commit and push styles.json if changed
+        if: env.IS_FORK != 'true'
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
