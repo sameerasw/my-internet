@@ -18,52 +18,55 @@ body .top-story-area,
 body#dark .top-story-area,
 body .footer-area,
 body#dark .footer-area {
-    background-color: transparent !important;
-    background-image: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
 }
 /* @ Native automatic/manual theme selects black or white reading text. */
 body {
-    --zi-kg-text: #000 !important;
+  --zi-kg-text: #000 !important;
 }
 @media (prefers-color-scheme: dark) {
-    body:not(#light) {
-        --zi-kg-text: #fff !important;
-    }
+  body:not(#light) {
+    --zi-kg-text: #fff !important;
+  }
 }
 body#light {
-    --zi-kg-text: #000 !important;
+  --zi-kg-text: #000 !important;
 }
 body#dark {
-    --zi-kg-text: #fff !important;
+  --zi-kg-text: #fff !important;
 }
 :is(body, body#light, body#dark) :is(.blog-details-wrap, .top-news-area, .top-story-area) :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption),
 :is(body, body#light, body#dark) :is(.blog-details-wrap, .top-news-area, .top-story-area) :is(h1, h2, h3, h4, h5, h6) a,
-:is(body, body#light, body#dark) :is(.blog-details-wrap, .top-news-area, .top-story-area) :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption) :is(span, strong, em, b, i):not(a *, button *, pre *, code *, svg *) {
-    color: var(--zi-kg-text) !important;
-    -webkit-text-fill-color: currentColor !important;
+:is(body, body#light, body#dark)
+  :is(.blog-details-wrap, .top-news-area, .top-story-area)
+  :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption)
+  :is(span, strong, em, b, i):not(a *, button *, pre *, code *, svg *) {
+  color: var(--zi-kg-text) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 /* @ Keep orange branding, links, menus, inputs and images. */
 /* @ Preserve the orange identity even when the add-on forces transparent pseudo-elements. */
 body .main-header .hero-bottom::before,
 body#dark .main-header .hero-bottom::before {
-    background-image: linear-gradient(90deg, rgb(241, 96, 34) 0%, rgba(255, 77, 77, 0.99608) 100%) !important;
+  background-image: linear-gradient(90deg, rgb(241, 96, 34) 0%, rgba(255, 77, 77, 0.99608) 100%) !important;
 }
 /* @ The native orange shape has no layout rule above 4000px. */
 @media (min-width: 4001px) {
-    body .main-header .hero-bottom::before {
-        content: "" !important;
-        display: block !important;
-        position: absolute !important;
-        height: 680px !important;
-        left: -50px !important;
-        right: -70px !important;
-        top: -374px !important;
-        bottom: -292px !important;
-        border-bottom-left-radius: 270px !important;
-        border-bottom-right-radius: 270px !important;
-        transform: rotate(6deg) !important;
-        z-index: 1 !important;
-    }
+  body .main-header .hero-bottom::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    height: 680px !important;
+    left: -50px !important;
+    right: -70px !important;
+    top: -374px !important;
+    bottom: -292px !important;
+    border-bottom-left-radius: 270px !important;
+    border-bottom-right-radius: 270px !important;
+    transform: rotate(6deg) !important;
+    z-index: 1 !important;
+  }
 }
 
 /* @ Include reading ancestors and retain the orange header's own paint layer. */
@@ -95,21 +98,21 @@ html:root body .blog-details-wrap {
 
 /* @ Let the latest-news list fill the native home frame when its sidebar is hidden by the visitor. */
 @media (min-width: 992px) {
-    body .top-news-area > .container > .ctboc > .row:has(> #sidebar) {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: flex-start !important;
-    }
-    body .top-news-area > .container > .ctboc > .row:has(> #sidebar) > .col-lg-8 {
-        flex: 1 1 0% !important;
-        width: auto !important;
-        max-width: none !important;
-        min-width: 0 !important;
-    }
-    body .top-news-area > .container > .ctboc > .row > #sidebar {
-        flex: 0 0 33.333333% !important;
-        min-width: 0 !important;
-    }
+  body .top-news-area > .container > .ctboc > .row:has(> #sidebar) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+  }
+  body .top-news-area > .container > .ctboc > .row:has(> #sidebar) > .col-lg-8 {
+    flex: 1 1 0% !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+  body .top-news-area > .container > .ctboc > .row > #sidebar {
+    flex: 0 0 33.333333% !important;
+    min-width: 0 !important;
+  }
 }
 
 /* @ Remove the home sidebar shell: blocked ads otherwise still reserve one third of the row. */
@@ -121,5 +124,7 @@ html:root body .blog-details-wrap {
 
 /* @ Articles also retain an empty sidebar shell after cosmetic ad blocking. */
 @media (min-width: 992px) {
- body .blog-details-area .ctboc > .row:has(> .col-lg-8 .blog-details-wrap) > #sidebar { display: none !important; }
+  body .blog-details-area .ctboc > .row:has(> .col-lg-8 .blog-details-wrap) > #sidebar {
+    display: none !important;
+  }
 }
