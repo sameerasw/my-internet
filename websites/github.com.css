@@ -622,3 +622,127 @@ button[data-telemetry-action="repo.pulse.open_period_menu"] {
   background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
   border: none !important;
 }
+
+/* gh-copilot-sessions $ Make the Sessions sidebar, search and list translucent */
+main:has(#session-filter-input) {
+  aside[aria-label="Copilot navigation"],
+  [class*="list__"] [data-component="Blankslate"][class*="listContainer__"] {
+    background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    border: none !important;
+  }
+
+  aside[aria-label="Copilot navigation"] {
+    border-radius: 6px !important;
+  }
+
+  aside[aria-label="Copilot navigation"] :is([data-component="Sidebar"], [data-component="Sidebar.Footer"]) {
+    background: transparent !important;
+  }
+
+  [class*="list__"] [data-component="Blankslate"][class*="listContainer__"] {
+    border-radius: 0 0 6px 6px !important;
+  }
+
+  [class*="list__"] [data-component="Stack"][class*="header__"],
+  div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] #session-filter-input) {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+    border: none !important;
+  }
+
+  [class*="list__"] [data-component="Stack"][class*="header__"] {
+    border-radius: 6px 6px 0 0 !important;
+  }
+
+  div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] #session-filter-input) {
+    border-radius: 6px !important;
+
+    &:focus-within {
+      outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+      outline-offset: 2px !important;
+    }
+
+    > div[class*="hasSubmit__"],
+    > button[data-telemetry-action="shared.filter.submit"] {
+      background: transparent !important;
+      border: none !important;
+    }
+  }
+}
+
+/* gh-discussions $ Make discussion controls and spotlight cards translucent */
+main:has(#discussions-search-combobox) {
+  aside[aria-label="Discussion categories"] {
+    background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    border: none !important;
+    border-radius: 6px !important;
+
+    :is([data-component="Sidebar"], [data-component="Sidebar.Footer"]) {
+      background: transparent !important;
+    }
+  }
+
+  .QueryBuilder-StyledInput:has(#discussions-search-combobox) {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+
+    &:focus-within {
+      outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+      outline-offset: 2px !important;
+    }
+
+    #discussions-search-combobox {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+
+  a.Button--primary[href*="/discussions/new"] {
+    background: rgb(35 134 54 / 85%) !important;
+    border: none !important;
+  }
+
+  .discussion-spotlight-container {
+    position: relative !important;
+    isolation: isolate !important;
+    border: none !important;
+    border-radius: 6px !important;
+    background-size: 0 0 !important;
+
+    /* Paint the original gradient on its own layer so the text stays opaque. */
+    &::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: -1 !important;
+      pointer-events: none !important;
+      border-radius: inherit !important;
+      background-image: inherit !important;
+      opacity: 0.55 !important;
+    }
+  }
+}
+
+/* gh-notification-filters $ Make the notification filter tabs translucent */
+ul.SegmentedControl[aria-label="Notification filters"] {
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+  border: none !important;
+
+  > .SegmentedControl-item {
+    border-color: transparent !important;
+
+    > button {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    &:not(.SegmentedControl-item--selected):hover {
+      background-color: light-dark(rgb(0 0 0 / 9%), rgb(255 255 255 / 9%)) !important;
+    }
+  }
+
+  > .SegmentedControl-item--selected {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(38 44 54 / 55%)) !important;
+  }
+}
