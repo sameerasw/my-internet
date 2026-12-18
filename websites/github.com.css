@@ -507,7 +507,7 @@ div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] :is(#repo-pulls-dashboard-
 
   &:focus-within {
     outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
-    outline-offset: 2px;
+    outline-offset: 2px !important;
   }
 
   > div[class*="hasSubmit__"],
@@ -550,7 +550,7 @@ div[class*="Box_1__"]:has(> div[class*="hasSubmit__"] input[placeholder="Search 
 
   &:focus-within {
     outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
-    outline-offset: 2px;
+    outline-offset: 2px !important;
   }
 
   > div[class*="hasSubmit__"],
