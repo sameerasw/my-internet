@@ -476,6 +476,12 @@ header[data-marketing-header] [class*="bottomBorder__"] {
 }
 
 /* gh-pull-request-list $ Add transparent hierarchy to pull requests and issues */
+main aside[aria-label="Pull requests navigation"] {
+  background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+  border: none !important;
+  border-radius: 6px !important;
+}
+
 body:has(#repo-pulls-dashboard-filter-input) a[data-component="Button"]:is([href$="/labels"], [href$="/milestones"]),
 body:has(#repo-pulls-dashboard-filter-input) ul:has(> li > button[data-telemetry-action="shared.list_view.select_comfortable_density"]) {
   background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
