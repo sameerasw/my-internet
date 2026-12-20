@@ -422,15 +422,24 @@ ytd-two-column-browse-results-renderer:has(.ytd-playlist-video-renderer) {
 }
 
 /* yt-fix new feed layout $ Revert the new ugly feed layout that barely fits 3 columns of videos */
-ytd-rich-item-renderer[rendered-from-rich-grid] {
+ytd-rich-grid-renderer,
+ytd-rich-item-renderer {
   @media only screen and (min-width: 1400px) {
     --ytd-rich-grid-items-per-row: 4 !important;
+    --ytd-rich-grid-posts-per-row: 4 !important;
+
+    ytd-rich-grid-row,
+    ytd-rich-grid-row #contents.ytd-rich-grid-row {
+      display: contents !important;
+    }
 
     @media only screen and (min-width: 1700px) {
       --ytd-rich-grid-items-per-row: 5 !important;
+      --ytd-rich-grid-posts-per-row: 5 !important;
 
       @media only screen and (min-width: 2180px) {
         --ytd-rich-grid-items-per-row: 6 !important;
+        --ytd-rich-grid-posts-per-row: 6 !important;
       }
     }
   }
