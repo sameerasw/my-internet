@@ -829,3 +829,40 @@ body:has([data-testid="diff-comparison-viewer-sticky-header-slot"]) {
     outline-offset: 2px !important;
   }
 }
+
+/* gh-issue-conversation $ Make the issue conversation and editor translucent */
+[data-testid="issue-metadata-sticky"],
+button[data-telemetry-action]:is([data-telemetry-action="issues.sidebar.subscribe"], [data-telemetry-action="issues.sidebar.unsubscribe"]) {
+  background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+  border: none !important;
+}
+
+[data-telemetry-action="issues.conversation.region"] {
+  background: transparent !important;
+
+  [class*="IssueActionsButtonGroup__"][data-component="ButtonGroup"] button[data-variant="default"] {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+    border: none !important;
+  }
+
+  [class*="writeWrapper__"]:has(textarea) {
+    background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    border: none !important;
+    border-radius: 6px !important;
+
+    [class*="header__"] {
+      background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+      border: none !important;
+    }
+
+    button[data-telemetry-action="shared.markdown_editor.select_write_view"][aria-selected="true"] {
+      background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+      border-color: transparent !important;
+    }
+
+    &:focus-within {
+      outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+      outline-offset: 2px !important;
+    }
+  }
+}
