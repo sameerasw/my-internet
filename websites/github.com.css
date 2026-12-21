@@ -500,6 +500,12 @@ main:has(:is(#repo-pulls-dashboard-filter-input, #issues-index-filter-input)) {
     border-radius: 6px !important;
   }
 
+  [id$="-list-view-container"] ul[role="list"] > li:has(a:is([data-testid="listitem-title-link"], [data-testid="issue-listitem-title-link"])) {
+    &:is(:hover, :focus-within) {
+      background-color: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    }
+  }
+
   [id$="-list-view-container"] > [id$="-list-view-metadata"] {
     background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
     border: none !important;
@@ -671,6 +677,16 @@ main:has(#session-filter-input) {
 
 /* gh-discussions $ Make discussion controls and spotlight cards translucent */
 main:has(#discussions-search-combobox) {
+  ul.js-navigation-container:has(> li.Box-row a.discussion-Link--secondary) {
+    background-color: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    border: none !important;
+    border-radius: 6px !important;
+
+    > li.Box-row:has(a.discussion-Link--secondary):is(:hover, :focus-within, .navigation-focus) {
+      background-color: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    }
+  }
+
   aside[aria-label="Discussion categories"] {
     background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
     border: none !important;
@@ -790,6 +806,12 @@ body:has([data-testid="diff-comparison-viewer-sticky-header-slot"]) {
   [class*="floatingReactionsContainer__"] > article > [class*="body__"] {
     background: transparent !important;
     border: none !important;
+  }
+
+  [class*="CondensedForYouContainer__"] [data-testid="for-you-item-row"] > [class*="Row__"]:not([class*="WithActions__"]) {
+    background: light-dark(rgb(255 255 255 / 70%), rgb(0 0 0 / 70%)) !important;
+    border: none !important;
+    border-radius: 6px 6px 0 0 !important;
   }
 
   [class*="MiniStatusGrid__"]:has([data-testid="mini-status"]),
