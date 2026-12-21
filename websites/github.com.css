@@ -746,3 +746,64 @@ ul.SegmentedControl[aria-label="Notification filters"] {
     background: light-dark(rgb(255 255 255 / 55%), rgb(38 44 54 / 55%)) !important;
   }
 }
+
+/* gh-pull-request-review $ Make the pull request overview and conversation translucent */
+body:has([data-testid="diff-comparison-viewer-sticky-header-slot"]) {
+  [data-testid="diff-comparison-viewer-sticky-header-slot"],
+  [class*="MiniStatusGrid__"] [data-testid="mini-status"],
+  [class*="floatingReactionsContainer__"] > :is([class*="card__"], article) > [class*="header__"],
+  [class*="writeWrapper__"]:has(textarea[aria-label="Markdown value"]) [class*="header__"],
+  ul[data-component="SegmentedControl"][aria-label="Comments view mode"],
+  button[data-variant="default"]:is(
+      [data-telemetry-action="pull_requests.merge.view_status"],
+      [data-telemetry-action="pull_requests.comments.toggle_panel"],
+      [data-telemetry-action="pull_requests.copilot.toggle_panel"],
+      [data-telemetry-action="pull_requests.side_panel.toggle"],
+      [data-telemetry-action="pull_requests.notifications.subscribe"],
+      [data-telemetry-action="pull_requests.notifications.unsubscribe"],
+      [data-telemetry-action="pull_requests.comments.open_filter"],
+      [data-telemetry-action="pull_requests.comments.open_sort"],
+      [data-telemetry-action="pull_requests.lifecycle.close"],
+      [aria-label="Code"]
+    ),
+  [data-testid="for-you-item-row"] a[data-variant="default"][href*="/changes/"] {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(0 0 0 / 55%)) !important;
+    border: none !important;
+  }
+
+  [class*="floatingReactionsContainer__"] > [class*="card__"]:has(> [class*="header__"]),
+  [class*="floatingReactionsContainer__"] > article:has(> [class*="body__"]),
+  [class*="writeWrapper__"]:has(textarea[aria-label="Markdown value"]),
+  [data-testid="for-you-item-row"] > [class*="WithActions__"] {
+    background: light-dark(rgb(255 255 255 / 33.3%), rgb(0 0 0 / 33.3%)) !important;
+    border: none !important;
+    border-radius: 6px !important;
+  }
+
+  [class*="floatingReactionsContainer__"] > [class*="card__"] > [class*="header__"],
+  [class*="floatingReactionsContainer__"] > article:has(> [class*="body__"]) > [class*="header__"],
+  [class*="writeWrapper__"]:has(textarea[aria-label="Markdown value"]) [class*="header__"] {
+    border-radius: 6px 6px 0 0 !important;
+  }
+
+  [data-testid="diff-comparison-viewer-sticky-header-bar"],
+  [class*="floatingReactionsContainer__"] > article > [class*="body__"] {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  [class*="MiniStatusGrid__"]:has([data-testid="mini-status"]),
+  [class*="CondensedForYouContainer__"]:has([data-testid="for-you-item-row"]) {
+    border: none !important;
+  }
+
+  ul[data-component="SegmentedControl"][aria-label="Comments view mode"]::before {
+    background: light-dark(rgb(255 255 255 / 55%), rgb(38 44 54 / 55%)) !important;
+    border: none !important;
+  }
+
+  [class*="writeWrapper__"]:has(textarea[aria-label="Markdown value"]):focus-within {
+    outline: 2px solid var(--focus-outlineColor, #4493f8) !important;
+    outline-offset: 2px !important;
+  }
+}
